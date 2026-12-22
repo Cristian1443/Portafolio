@@ -775,6 +775,7 @@ html:not(.js) .job-body { grid-template-rows: 1fr; visibility: visible; }
   .field-pair { gap: 0; }
   .filters { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)) calc(-104px - var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
   .archive .head-split { align-items: start; }
+  .archive .head-split .stage { height: 76px; min-height: 0; }
   .filter-chip { flex: none; }
   .project-rail { grid-auto-columns: 82vw; }
   .post { grid-template-columns: 112px minmax(0, 1fr); }
