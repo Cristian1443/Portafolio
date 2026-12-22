@@ -1,7 +1,7 @@
 /**
- * Lógica de index.html: proyectos (render + filtros + video), testimonios,
- * blog, contador de resultados y formulario de contacto.
- * Depende de portfolio-data.js y blog-data.js.
+ * Lógica de index.html: proyectos (pestañas, archivo, filtros y video), referencias,
+ * blog, demostración sin conexión y formulario de contacto.
+ * Depende de site.js, portfolio-data.js y blog-data.js.
  */
 (function () {
   "use strict";
@@ -15,152 +15,111 @@
     });
   }
 
-  function chips(list, max) {
-    return '<ul class="chips">' + list.slice(0, max).map(function (t) {
-      return "<li>" + esc(t) + "</li>";
-    }).join("") + "</ul>";
-  }
+  /* ---------- Proyectos actuales: pestañas con el recorrido de cada sistema ---------- */
+  const current = portfolioOrder.filter(function (id) { return portfolioData[id].group === "actual"; });
+  const archive = portfolioOrder.filter(function (id) { return portfolioData[id].group === "archivo"; });
+  const total = document.getElementById("project-total");
+  if (total) total.textContent = portfolioOrder.length;
 
+  const tabList = document.getElementById("case-tabs");
+  const panelBox = document.getElementById("case-panels");
 
-  /* ---------- Hero: foco que sigue al cursor (resorte suave, solo transform) ---------- */
-  const hero = document.getElementById("hero");
-  const spot = document.querySelector(".hero-spot");
+  if (tabList && panelBox) {
+    const vertical = window.matchMedia("(min-width: 992px)");
 
-  if (hero && spot && finePointer.matches && !reduceMotion.matches) {
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    current.forEach(function (id, i) {
+      const p = portfolioData[id];
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "case-tab";
+      tab.id = "tab-" + id;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "panel-" + id);
+      tab.innerHTML = "<strong>" + esc(p.title) + "</strong><span>" + esc(p.client.replace(/ \(.*/, "")) + "</span>";
+      tabList.appendChild(tab);
 
-    function follow() {
-      x += (tx - x) * 0.14;
-      y += (ty - y) * 0.14;
-      spot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-      raf = (Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4) ? requestAnimationFrame(follow) : 0;
-    }
-
-    hero.addEventListener("pointermove", function (e) {
-      const r = hero.getBoundingClientRect();
-      tx = e.clientX - r.left;
-      ty = e.clientY - r.top;
-      if (!spot.classList.contains("on")) {
-        x = tx; y = ty; // la primera vez aparece donde está el cursor, sin viajar desde la esquina
-        spot.classList.add("on");
-      }
-      if (!raf) raf = requestAnimationFrame(follow);
+      const panel = document.createElement("div");
+      panel.className = "case-panel";
+      panel.id = "panel-" + id;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.innerHTML = "<h3>" + esc(p.title) + '</h3><p class="case-summary">' + esc(p.summary) + "</p>" +
+        '<ul class="case-facts">' + p.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>" +
+        '<div class="case-foot"><a class="btn btn-main" href="portfolio-details.html?id=' + id + '">Ver el caso completo</a>' +
+        '<p class="case-stack">' + esc(p.technologies.join(", ")) + "</p></div>";
+      panel.querySelector(".case-summary").after(window.renderFlow(p.flow));
+      panelBox.appendChild(panel);
     });
-    hero.addEventListener("pointerleave", function () { spot.classList.remove("on"); });
-  }
 
-  /* ---------- Hero: las fotos cambian con un fundido lento, cada 5.6 s ---------- */
-  const heroPhotos = document.querySelectorAll(".hero-photo img");
+    const tabs = Array.prototype.slice.call(tabList.children);
+    const panels = Array.prototype.slice.call(panelBox.children);
 
-  if (heroPhotos.length > 1 && !reduceMotion.matches) {
-    let shown = 0;
-    setInterval(function () {
-      if (document.hidden) return;
-      heroPhotos[shown].classList.remove("is-on");
-      shown = (shown + 1) % heroPhotos.length;
-      heroPhotos[shown].classList.add("is-on");
-    }, 5600);
-  }
-
-  /* ---------- Hero: palabra que cambia cada 2.8 s ---------- */
-  const swap = document.querySelector("[data-swap]");
-
-  if (swap && swap.children.length > 1) {
-    const words = Array.prototype.slice.call(swap.children);
-    let index = 0;
-
-    words.forEach(function (w, i) { w.setAttribute("aria-hidden", String(i !== 0)); });
-
-    if (!reduceMotion.matches) {
-      setInterval(function () {
-        if (document.hidden) return;
-        const leaving = words[index];
-        index = (index + 1) % words.length;
-        const entering = words[index];
-
-        leaving.classList.remove("is-active");
-        leaving.classList.add("is-out");
-        leaving.setAttribute("aria-hidden", "true");
-        entering.classList.remove("is-out");
-        entering.classList.add("is-active");
-        entering.setAttribute("aria-hidden", "false");
-
-        setTimeout(function () { leaving.classList.remove("is-out"); }, 420);
-      }, 2800);
-    }
-  }
-
-  /* ---------- Franja de tecnologías: se duplica la lista para el bucle continuo ---------- */
-  const marqueeTrack = document.querySelector(".marquee-track");
-
-  if (marqueeTrack && marqueeTrack.firstElementChild) {
-    const clone = marqueeTrack.firstElementChild.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    marqueeTrack.appendChild(clone);
-  }
-
-  /* ---------- Tarjetas: el brillo sigue al cursor ----------
-     Solo se escribe --mx/--my en la tarjeta que está bajo el puntero. */
-  if (finePointer.matches && !reduceMotion.matches) {
-    let pending = null;
-    let frame = 0;
-
-    document.addEventListener("pointermove", function (e) {
-      const card = e.target.closest && e.target.closest(".case-card, .project-card, .service-item, .skill-card");
-      if (!card) return;
-      pending = { card: card, x: e.clientX, y: e.clientY };
-      if (frame) return;
-      frame = requestAnimationFrame(function () {
-        const r = pending.card.getBoundingClientRect();
-        pending.card.style.setProperty("--mx", (pending.x - r.left) + "px");
-        pending.card.style.setProperty("--my", (pending.y - r.top) + "px");
-        frame = 0;
+    function select(i, focus) {
+      tabs.forEach(function (t, k) {
+        t.setAttribute("aria-selected", String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+        panels[k].hidden = k !== i;
       });
-    }, { passive: true });
+      if (focus) {
+        tabs[i].focus({ preventScroll: true });
+        tabs[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+      if (focus !== undefined && !reduceMotion.matches) {
+        Array.prototype.forEach.call(panels[i].children, function (el, k) {
+          el.animate(
+            [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
+            { duration: 320, delay: k * 45, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }
+          );
+        });
+      }
+    }
+
+    function orient() { tabList.setAttribute("aria-orientation", vertical.matches ? "vertical" : "horizontal"); }
+    vertical.addEventListener("change", orient);
+    orient();
+
+    tabList.addEventListener("click", function (e) {
+      const i = tabs.indexOf(e.target.closest(".case-tab"));
+      if (i >= 0) select(i, false);
+    });
+    tabList.addEventListener("keydown", function (e) {
+      const i = tabs.indexOf(document.activeElement);
+      const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      let next = -1;
+      if (move) next = (i + move + tabs.length) % tabs.length;
+      if (e.key === "Home") next = 0;
+      if (e.key === "End") next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      select(next, true);
+    });
+    select(0);
   }
 
-  /* ---------- Proyectos ---------- */
-  const ids = Object.keys(portfolioData).map(Number);
-  const current = ids.filter(function (id) { return portfolioData[id].group === "actual"; });
-  const archive = ids.filter(function (id) { return portfolioData[id].group === "archivo"; });
-
-  function caseCard(id) {
-    const p = portfolioData[id];
-    return '<article class="case-card">' +
-      '<div class="case-head"><span class="case-icon" aria-hidden="true"><i class="bi ' + esc(p.icon) + '"></i></span>' +
-      '<span class="case-org"><strong>' + esc(p.client) + "</strong>" + esc(p.category) + " · " + esc(p.period) + "</span></div>" +
-      '<h4><a class="stretched-link" href="portfolio-details.html?id=' + id + '">' + esc(p.title) + "</a></h4>" +
-      "<p>" + esc(p.summary) + "</p>" +
-      chips(p.technologies, 4) +
-      '<span class="case-cta">Ver el caso <i class="bi bi-arrow-right" aria-hidden="true"></i></span>' +
-      "</article>";
-  }
-
+  /* ---------- Archivo: carrusel con filtros ---------- */
   function projectCard(id) {
     const p = portfolioData[id];
-    return '<article class="project-card" data-kind="' + esc(p.kind) + '">' +
-      '<div class="project-media"><video data-src="' + esc(p.video) + '" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>' +
-      '<div class="project-body">' +
-      '<p class="project-kicker">' + esc(p.category) + "</p>" +
-      '<h4><a class="stretched-link" href="portfolio-details.html?id=' + id + '">' + esc(p.title) + "</a></h4>" +
-      '<p class="project-summary">' + esc(p.summary) + "</p>" +
-      chips(p.technologies, 3) +
-      "</div></article>";
+    const media = p.video
+      ? '<video src="' + esc(p.video) + '" poster="' + esc(videoPoster(p.video)) + '" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>'
+      : "";
+    return '<article class="project-card" data-id="' + id + '" data-kind="' + esc(p.kind) + '">' +
+      '<div class="project-media">' + media + "</div>" +
+      '<div class="project-body"><h3><a href="portfolio-details.html?id=' + id + '">' + esc(p.title) + "</a></h3>" +
+      "<p>" + esc(p.summary) + "</p>" +
+      '<p class="project-tech">' + esc(p.technologies.slice(0, 4).join(", ")) + "</p></div></article>";
   }
 
-  const caseGrid = document.getElementById("case-grid");
   const projectGrid = document.getElementById("project-grid");
   const filterBar = document.getElementById("project-filters");
   const filterStatus = document.getElementById("filter-status");
 
-  if (caseGrid) {
-    caseGrid.innerHTML = current.map(caseCard).join("");
-    caseGrid.setAttribute("data-reveal-group", "");
-  }
-
   if (projectGrid && filterBar) {
     projectGrid.innerHTML = archive.map(projectCard).join("");
     projectGrid.setAttribute("data-reveal-group", "");
+    projectGrid.querySelectorAll(".project-card").forEach(function (card) {
+      const p = portfolioData[card.dataset.id];
+      if (!p.video && p.flow) card.querySelector(".project-media").appendChild(window.renderFlow(p.flow));
+    });
 
     filterBar.innerHTML = portfolioFilters.map(function (f, i) {
       return '<button type="button" class="filter-chip" data-filter="' + f.key + '" aria-pressed="' + (i === 0) + '">' + esc(f.label) + "</button>";
@@ -173,7 +132,26 @@
         b.setAttribute("aria-pressed", String(b === btn));
       });
       applyFilter(btn.dataset.filter);
+      projectGrid.scrollTo({ left: 0, behavior: "instant" });
+      syncRail();
     });
+
+    const prev = document.getElementById("rail-prev");
+    const next = document.getElementById("rail-next");
+
+    function syncRail() {
+      const max = projectGrid.scrollWidth - projectGrid.clientWidth;
+      prev.disabled = projectGrid.scrollLeft < 8;
+      next.disabled = projectGrid.scrollLeft > max - 8;
+    }
+    function slide(dir) {
+      projectGrid.scrollBy({ left: dir * projectGrid.clientWidth * 0.7, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    }
+    prev.addEventListener("click", function () { slide(-1); });
+    next.addEventListener("click", function () { slide(1); });
+    projectGrid.addEventListener("scroll", syncRail, { passive: true });
+    window.addEventListener("resize", syncRail);
+    syncRail();
 
     // Las tarjetas que vuelven a aparecer entran con un fundido corto (200 ms, ease-out)
     function applyFilter(key) {
@@ -195,33 +173,14 @@
       filterStatus.textContent = "Mostrando " + shown + (shown === 1 ? " proyecto" : " proyectos");
     }
 
-    /* Video: no se descarga nada hasta que la tarjeta está cerca de la pantalla,
-       y solo se reproduce con el puntero encima (o con foco de teclado).
-       En táctil y con movimiento reducido queda el primer fotograma. */
-    const videos = projectGrid.querySelectorAll("video");
-
-    function loadVideo(video) {
-      if (video.dataset.loaded) return;
-      video.dataset.loaded = "1";
-      video.preload = "metadata";
-      video.src = video.dataset.src + "#t=0.1"; // #t fuerza a mostrar un fotograma
-    }
-
-    if ("IntersectionObserver" in window) {
-      const lazy = new IntersectionObserver(function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          loadVideo(entry.target);
-          observer.unobserve(entry.target);
-        });
-      }, { rootMargin: "300px 0px" });
-      videos.forEach(function (v) { lazy.observe(v); });
-    }
-
+    /* Video: la tarjeta muestra una imagen; el archivo se descarga solo cuando
+       alguien pone el puntero encima (o llega con el teclado). En táctil y con
+       movimiento reducido queda la imagen. */
     if (finePointer.matches && !reduceMotion.matches) {
       projectGrid.querySelectorAll(".project-card").forEach(function (card) {
         const video = card.querySelector("video");
-        const play = function () { loadVideo(video); video.play().catch(function () {}); };
+        if (!video) return;
+        const play = function () { video.play().catch(function () {}); };
         const stop = function () { video.pause(); };
         card.addEventListener("pointerenter", play);
         card.addEventListener("pointerleave", stop);
@@ -232,58 +191,17 @@
   }
 
   if (window.initReveal) {
-    window.initReveal(document.getElementById("portfolio"));
+    window.initReveal(document.getElementById("archive"));
   }
 
-  /* ---------- Resultados: cuenta hasta el valor, una vez ---------- */
-  const counters = document.querySelectorAll("[data-count]");
-
-  function countUp(el) {
-    const end = parseInt(el.dataset.count, 10);
-    const suffix = el.dataset.suffix || "";
-    if (reduceMotion.matches || !el.animate) {
-      el.textContent = end + suffix;
-      return;
-    }
-    const start = performance.now();
-    const duration = 900;
-    (function frame(now) {
-      const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 4); // ease-out
-      el.textContent = Math.round(end * eased) + suffix;
-      if (t < 1) requestAnimationFrame(frame);
-    })(start);
-  }
-
-  if (counters.length && "IntersectionObserver" in window) {
-    const countObserver = new IntersectionObserver(function (entries, observer) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        countUp(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { countObserver.observe(el); });
-  }
-
-  /* ---------- Testimonios: carrusel con scroll-snap (sin autoplay) ---------- */
+  /* ---------- Referencias: carrusel con scroll-snap (sin autoplay) ---------- */
   const track = document.querySelector(".t-track");
 
   if (track) {
     const slides = Array.prototype.slice.call(track.children);
-    const dotsWrap = document.querySelector(".t-dots");
+    const counter = document.querySelector(".t-count");
     const gap = 24;
     let active = 0;
-
-    const dots = slides.map(function (_slide, i) {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "t-dot";
-      dot.setAttribute("aria-label", "Testimonio " + (i + 1) + " de " + slides.length);
-      dot.addEventListener("click", function () { go(i); });
-      dotsWrap.appendChild(dot);
-      return dot;
-    });
 
     function go(i) {
       const n = (i + slides.length) % slides.length;
@@ -292,10 +210,7 @@
 
     function sync() {
       active = Math.round(track.scrollLeft / (track.clientWidth + gap));
-      dots.forEach(function (d, i) {
-        if (i === active) d.setAttribute("aria-current", "true");
-        else d.removeAttribute("aria-current");
-      });
+      counter.textContent = (active + 1) + " de " + slides.length;
     }
 
     let syncing = false;
@@ -368,7 +283,7 @@
     let count = 0;
     let syncTimers = [];
 
-    // La escena 3D de la portada refleja este mismo estado en la pantalla del teléfono
+    // El teléfono 3D refleja este mismo estado en la pantalla del teléfono
     function emitState() {
       const rows = Array.prototype.map.call(salesList.children, function (li) {
         return li.dataset.state === "synced" ? "s" : "p";
@@ -394,7 +309,7 @@
       const time = new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
       const li = document.createElement("li");
       li.className = "is-new";
-      li.innerHTML = '<span class="what">Venta ' + count + " · " + time + '</span><span class="dots" aria-hidden="true"></span><span class="val"></span>';
+      li.innerHTML = '<span class="what">Venta ' + count + " · " + time + '</span><span class="val"></span>';
       salesList.appendChild(li);
       setState(li, "pending");
       salesEmpty.hidden = true;
@@ -430,13 +345,19 @@
     saleBtn.addEventListener("click", addSale);
   }
 
-  /* ---------- Experiencia: acordeón (los dos empleos actuales vienen abiertos) ---------- */
-  document.querySelectorAll(".resume-toggle").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const item = btn.closest(".resume-item");
-      const open = item.dataset.open !== "true";
-      item.dataset.open = String(open);
-      btn.setAttribute("aria-expanded", String(open));
+  /* ---------- Experiencia: acordeón, un empleo abierto a la vez ---------- */
+  const jobs = Array.prototype.slice.call(document.querySelectorAll(".job"));
+
+  function setJob(job, open) {
+    job.dataset.open = String(open);
+    job.querySelector(".job-toggle").setAttribute("aria-expanded", String(open));
+  }
+
+  jobs.forEach(function (job) {
+    job.querySelector(".job-toggle").addEventListener("click", function () {
+      const open = job.dataset.open !== "true";
+      jobs.forEach(function (other) { if (other !== job) setJob(other, false); });
+      setJob(job, open);
     });
   });
 
@@ -452,6 +373,7 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       const data = new FormData(form);
+      if (!form.reportValidity()) return;
       const subject = (data.get("subject") || "").toString().trim() || "Contacto desde el portafolio";
       const text = data.get("message") + "\n\n" + data.get("name") + " · " + data.get("email");
       window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);

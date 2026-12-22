@@ -4,7 +4,7 @@
  */
 const blogPosts = {
   talante: {
-    title: "Representando la Fábrica de Software en +Talante CCB",
+    title: "La Fábrica de Software en +Talante CCB",
     meta: "Marzo 2025 • Eventos & Networking • Cámara de Comercio de Bogotá",
     content: `
       <p><strong>Durante los tres días de la feria +Talante, representé con orgullo a la Fábrica de Software</strong>, donde tuve una experiencia que marcó un antes y un después en mi carrera profesional.</p>

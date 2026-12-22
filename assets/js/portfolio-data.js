@@ -4,20 +4,83 @@
  *
  * kind:  plataforma | movil | web | cloud   (define el filtro de la cuadrícula)
  * group: "actual" (trabajo vigente, va arriba) | "archivo" (el resto)
- * Los campos role, period, access, projectUrl y repository son opcionales:
- * si no existen, simplemente no se muestran.
+ * order: orden en que se muestran (los números de JavaScript se reordenan solos).
+ * Los campos client, role, period, access, flow, video, projectUrl y repository son
+ * opcionales: si no existen, simplemente no se muestran.
  */
 const portfolioData = {
   // ---------------------------------------------------------------
-  // Trabajo actual
+  // Trabajo actual y plataformas internas
+  // flow: por dónde pasa una petición en ese sistema [nombre, tecnología]
+  // highlights: lo que resuelve, en frases cortas (panel de la portada de proyectos)
   // ---------------------------------------------------------------
 
-  // REVISAR: borrador escrito con lo que declara el CV (stack JavaScript/Node.js,
-  // frontend + backend + integraciones). Confirmar alcance real antes de publicar.
+  19: {
+    group: "actual",
+    kind: "plataforma",
+    title: "Gestión del desempeño",
+    category: "Plataforma de gestión humana",
+    client: "Invest in Bogotá",
+    period: "2026",
+    role: "Desarrollo full stack",
+    access: "Uso interno · sin acceso público",
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Microsoft Entra ID", "Docker"],
+    summary: "Plataforma de gestión humana donde cada persona define sus objetivos, su líder los aprueba y el avance queda con evidencias.",
+    description: "Aplicación web a la medida que reemplaza una solución anterior en Power Apps y SharePoint. Reúne los objetivos individuales, los de cada gerencia y los corporativos, y acompaña el ciclo completo: propuesta, aprobación, seguimientos y resultados.",
+    challenge: "Pasar un proceso sensible, con varios roles y reglas de cálculo, de una herramienta de bajo código a una aplicación propia, sin perder la información histórica y controlando quién puede ver y aprobar qué.",
+    solution: "Una aplicación en Next.js y TypeScript con acceso por la cuenta corporativa de Microsoft, base de datos PostgreSQL y scripts de migración para traer los datos desde SharePoint. Talento Humano configura las fechas de seguimiento desde la propia plataforma.",
+    highlights: [
+      "Flujo de aprobación: la persona propone, su líder aprueba, ajusta o devuelve.",
+      "Seguimientos con evidencias y fechas que configura Talento Humano.",
+      "Migración de los datos que estaban en SharePoint."
+    ],
+    flow: [["Navegador", "Next.js y React"], ["Identidad", "Microsoft Entra ID"], ["Servidor", "Server Actions y Zod"], ["Datos", "PostgreSQL y Prisma"]],
+    features: [
+      "Objetivos individuales, de gerencia y corporativos",
+      "Aprobación, ajuste o devolución de objetivos por parte del líder",
+      "Seguimientos con ventanas de fechas y evidencias",
+      "Vistas separadas para la persona, su equipo, su gerencia y administración",
+      "Tablero de resultados y documentos en PDF",
+      "Inicio de sesión con la cuenta corporativa"
+    ],
+    related: [22, 18]
+  },
+
+  22: {
+    group: "actual",
+    kind: "plataforma",
+    title: "Ventanilla Digital",
+    category: "Plataforma de solicitudes",
+    client: "Invest in Bogotá",
+    period: "2026",
+    role: "Desarrollo full stack",
+    access: "Uso interno · sin acceso público",
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Microsoft Entra ID", "Recharts"],
+    summary: "Sistema de solicitudes internas: cada caso tiene responsable, plazo calculado y avisos automáticos por correo.",
+    description: "Punto único para registrar y atender solicitudes internas. Cada usuario ve sus casos en un tablero propio y la dirección consulta un panel con el comportamiento general del servicio.",
+    challenge: "Que ninguna solicitud se pierda entre correos: cada caso necesita un responsable, un plazo claro y un aviso antes de que se venza.",
+    solution: "Una aplicación en Next.js que calcula el plazo de atención de cada caso, envía notificaciones y recordatorios por correo y separa los permisos con la identidad corporativa de Microsoft.",
+    highlights: [
+      "Plazo de atención calculado automáticamente para cada caso.",
+      "Recordatorios y notificaciones por correo.",
+      "Panel de análisis para la dirección."
+    ],
+    flow: [["Navegador", "Next.js y React"], ["Identidad", "Microsoft Entra ID"], ["Servidor", "Reglas y plazos"], ["Datos", "PostgreSQL y Prisma"], ["Correo", "Avisos y recordatorios"]],
+    features: [
+      "Registro y seguimiento de solicitudes",
+      "Cálculo automático de plazos de atención",
+      "Recordatorios y notificaciones por correo",
+      "Tablero para cada usuario",
+      "Panel de análisis para la dirección",
+      "Pruebas automatizadas"
+    ],
+    related: [19, 18]
+  },
+
+  // REVISAR: no encontré código de este proyecto; el texto solo dice lo que declara el CV.
   18: {
     group: "actual",
     kind: "plataforma",
-    icon: "bi-receipt-cutoff",
     title: "Compras y contratación",
     category: "Plataforma interna",
     client: "Invest in Bogotá",
@@ -29,95 +92,131 @@ const portfolioData = {
     description: "Plataforma digital de uso interno en Invest in Bogotá para apoyar los procesos de compras y contratación de la entidad. Se desarrolla como parte del trabajo full stack del contrato, desde la interfaz hasta la lógica de servidor.",
     challenge: "Compras y contratación atraviesan varias áreas, documentos y aprobaciones. El reto es darles un único lugar donde cada solicitud tenga un estado claro y cada persona sepa qué sigue.",
     solution: "Desarrollo completo de la herramienta: interfaz web, lógica de negocio en el servidor con Node.js e integración con otros sistemas y herramientas internas de la entidad.",
+    highlights: [
+      "Un solo lugar para seguir cada solicitud.",
+      "Lógica de negocio en el servidor con Node.js.",
+      "Conexión con las herramientas internas de la entidad."
+    ],
+    flow: [["Navegador", "Interfaz web"], ["Servidor", "Node.js"], ["Integraciones", "Herramientas internas"]],
     features: [
       "Interfaz web para el seguimiento de solicitudes",
       "Backend y lógica de negocio en Node.js",
       "Integración con herramientas internas de la entidad",
       "Acceso restringido al personal de la entidad"
     ],
-    related: [19]
+    related: [19, 22]
   },
 
-  // REVISAR: igual que el anterior; confirmar alcance real.
-  19: {
-    group: "actual",
-    kind: "plataforma",
-    icon: "bi-people",
-    title: "Gestión humana",
-    category: "Plataforma interna",
-    client: "Invest in Bogotá",
-    period: "2026",
-    role: "Desarrollo full stack",
-    access: "Uso interno · sin acceso público",
-    technologies: ["JavaScript", "Node.js", "Integraciones"],
-    summary: "Herramienta interna para ordenar los trámites y la información del área de gestión humana de la entidad.",
-    description: "Plataforma digital de uso interno en Invest in Bogotá para apoyar los procesos del área de gestión humana. Hace parte del mismo trabajo full stack del contrato y comparte criterios técnicos con la plataforma de compras y contratación.",
-    challenge: "El área de talento humano maneja información sensible y trámites repetitivos entre áreas. El reto es ordenarlos en una sola herramienta sin perder control sobre quién puede ver qué.",
-    solution: "Desarrollo de la herramienta de punta a punta: interfaz web, lógica de negocio en Node.js e integración con las demás herramientas internas de la entidad.",
-    features: [
-      "Interfaz web para los trámites del área",
-      "Backend y lógica de negocio en Node.js",
-      "Integración con herramientas internas de la entidad",
-      "Acceso restringido al personal autorizado"
-    ],
-    related: [18]
-  },
-
-  // REVISAR: el CV describe las apps de ventas de Global Snopek en conjunto
-  // (offline-first, sync ERP, impresión Bluetooth/USB). Confirmar cuál hace qué.
-  20: {
-    group: "actual",
-    kind: "movil",
-    icon: "bi-phone",
-    title: "OPOX",
-    category: "App móvil",
-    client: "Global Snopek (Argentina)",
-    period: "Octubre 2025 – presente",
-    role: "Desarrollo móvil con React Native · remoto",
-    access: "Uso comercial del cliente · sin acceso público",
-    technologies: ["React Native", "SQLite / Realm", "Integración ERP", "Bluetooth / USB"],
-    summary: "App móvil de ventas para el equipo en campo, con operación offline y sincronización con el ERP.",
-    description: "Aplicación móvil del ecosistema de ventas de Global Snopek, desarrollada en React Native para que el equipo comercial pueda operar en campo, con o sin conexión a internet.",
-    challenge: "El equipo de ventas trabaja donde la conexión es inestable y no puede detener la operación: tiene que registrar ventas, consultar inventario y emitir comprobantes aunque no haya internet.",
-    solution: "Arquitectura offline-first con base de datos local, sincronización bidireccional con el ERP cuando vuelve la conexión e impresión de comprobantes directamente desde el celular.",
-    features: [
-      "Operación 100 % offline con base de datos local (SQLite / Realm)",
-      "Sincronización bidireccional con el ERP",
-      "Integridad de inventarios y ventas al reconectar",
-      "Impresión matricial o térmica por Bluetooth o USB",
-      "Mejoras de rendimiento para el equipo de ventas en campo"
-    ],
-    related: [21]
-  },
-
-  // REVISAR: ver nota de OPOX.
   21: {
     group: "actual",
     kind: "movil",
-    icon: "bi-bag-check",
-    title: "4ventas",
-    category: "App móvil",
+    title: "4Ventas",
+    category: "App móvil de gestión comercial",
     client: "Global Snopek (Argentina)",
     period: "Octubre 2025 – presente",
     role: "Desarrollo móvil con React Native · remoto",
     access: "Uso comercial del cliente · sin acceso público",
-    technologies: ["React Native", "Expo", "Sincronización de datos", "Integración ERP"],
-    summary: "App móvil de ventas del ecosistema de Global Snopek, pensada para trabajar sin depender de la conexión.",
-    description: "Otra de las aplicaciones móviles de ventas del ecosistema de Global Snopek. Junto con OPOX forma parte del trabajo de desarrollo y mantenimiento móvil que realizo para el equipo comercial de la empresa.",
-    challenge: "Mantener evolucionando aplicaciones de ventas que ya están en uso, sin romper la operación diaria del equipo comercial y con datos de inventario y ventas siempre consistentes con el ERP.",
-    solution: "Desarrollo en React Native con almacenamiento local, lógica de sincronización con el servidor central y mejoras de rendimiento orientadas al uso real en campo.",
+    technologies: ["React Native", "Expo", "Offline-first", "Integración ERP", "Impresión térmica"],
+    summary: "App para vender en la calle sin depender de internet: ventas, cobros, clientes y almacén, sincronizados con el ERP.",
+    description: "Aplicación móvil de gestión comercial para equipos de venta en campo. Reúne ventas, cobros, clientes, artículos, almacén, gastos, documentos y agenda, con un resumen de cada jornada.",
+    challenge: "El equipo comercial trabaja donde la conexión falla. Tiene que registrar ventas, cobrar y entregar un comprobante aunque no haya internet, y nada de eso se puede perder ni duplicar.",
+    solution: "Todo se guarda primero en el teléfono. Una cola persistente ordena las operaciones por prioridad, las envía al ERP cuando vuelve la conexión y reintenta las que fallan. El comprobante se imprime desde el celular.",
+    highlights: [
+      "Las operaciones se guardan en el teléfono y esperan en una cola.",
+      "La cola envía por prioridad y reintenta hasta tres veces.",
+      "Comprobante en impresora térmica desde el celular."
+    ],
+    flow: [["App móvil", "React Native y Expo"], ["Guardado local", "Funciona sin internet"], ["Cola de envíos", "Prioridad y reintentos"], ["ERP", "Verial"]],
     features: [
+      "Ventas, cobros, clientes, artículos y almacén",
+      "Gastos, documentos, agenda y resumen de la jornada",
       "Funcionamiento sin conexión con datos locales",
-      "Sincronización de inventarios y ventas con el ERP",
-      "Emisión de comprobantes desde el dispositivo",
-      "Mantenimiento y mejoras de rendimiento sobre aplicaciones en uso"
+      "Cola persistente con prioridad y hasta tres reintentos",
+      "Sincronización periódica con el ERP",
+      "Impresión térmica de comprobantes"
     ],
     related: [20]
+  },
+
+  20: {
+    group: "actual",
+    kind: "movil",
+    title: "OPOX",
+    category: "App móvil de estudio con IA",
+    client: "Global Snopek (Argentina)",
+    period: "2026",
+    role: "Desarrollo full stack y móvil, en equipo · remoto",
+    access: "En desarrollo · sin acceso público",
+    technologies: ["React Native", "Expo", "Node.js", "TypeScript", "Supabase", "GitHub Actions"],
+    summary: "App para preparar oposiciones (exámenes de empleo público) con un tutor de inteligencia artificial.",
+    description: "Aplicación móvil y backend para quienes preparan oposiciones. Combina planificación del estudio, generación de tests, banco de exámenes, aula virtual y un tutor de inteligencia artificial.",
+    challenge: "Coordinar una app móvil, un backend y un motor de inteligencia artificial que evolucionan a la vez, con respuestas que tardan y con inicio de sesión seguro en iOS y Android.",
+    solution: "Un monorepo donde la app y el servidor comparten tipos y utilidades. El backend separa presentación, casos de uso, dominio e infraestructura, y los tests generados llegan por partes para que la persona no espere la respuesta completa.",
+    highlights: [
+      "Tutor y generador de tests con inteligencia artificial.",
+      "Ingreso con código, biometría o cuenta social.",
+      "Backend por capas, con tipos compartidos con la app."
+    ],
+    flow: [["App móvil", "React Native y Expo"], ["API", "Express y Zod"], ["Casos de uso", "Dominio aislado"], ["Datos", "Supabase"], ["Motor de IA", "Tutor y tests"]],
+    features: [
+      "Registro, códigos de verificación, biometría e ingreso con cuentas sociales",
+      "Generador de tests y laboratorio de errores",
+      "Banco de exámenes oficiales",
+      "Resúmenes y aula virtual con tutor de IA",
+      "Conexión con los datos de salud del teléfono",
+      "Monorepo con paquetes compartidos entre app y servidor"
+    ],
+    related: [21]
   },
 
   // ---------------------------------------------------------------
   // Otros proyectos
   // ---------------------------------------------------------------
+  23: {
+    group: "archivo",
+    kind: "movil",
+    title: "EcoTrack",
+    category: "App móvil",
+    period: "2025",
+    role: "Desarrollo en equipo",
+    technologies: ["React Native", "Expo", "TypeScript", "Cypress"],
+    summary: "App para que las empresas registren actividades y metas ambientales de sus áreas y empleados.",
+    description: "Aplicación en Expo para registrar actividades ambientales por empresa, área y empleado, con metas, lecciones, clasificación y tablero corporativo.",
+    challenge: "Son muchos formularios y pantallas relacionadas entre sí. Un cambio en una podía romper otra sin que nadie lo notara.",
+    solution: "Navegación por archivos con Expo Router y una batería de pruebas de extremo a extremo en Cypress que recorre el tablero, los formularios, la navegación y el diseño responsivo.",
+    flow: [["App", "Expo Router"], ["Formularios", "TypeScript"], ["Pruebas", "Cypress"]],
+    features: [
+      "Tablero corporativo y progreso personal",
+      "Gestión de empresas, áreas, empleados y metas",
+      "Lecciones y clasificación",
+      "Pruebas de extremo a extremo con Cypress"
+    ],
+    repository: "https://github.com/Cristian1443/EcoTrack",
+    related: [24]
+  },
+
+  24: {
+    group: "archivo",
+    kind: "plataforma",
+    title: "ServiApp",
+    category: "Arquitectura de servicios",
+    period: "2025",
+    role: "Desarrollo full stack",
+    technologies: ["Python", "FastAPI", "React", "API Gateway"],
+    summary: "Plataforma de servicios a domicilio dividida en módulos, con una puerta de entrada común y varios clientes.",
+    description: "Sistema para conectar clientes con profesionales. Cada responsabilidad vive en su propio módulo: clientes, profesionales, solicitudes, evidencias, inventarios, comentarios y PQRS.",
+    challenge: "Atender desde la web, el escritorio y la consola sin repetir la lógica de negocio en cada cliente.",
+    solution: "Módulos independientes en Python detrás de un API gateway con FastAPI, al que se conectan los distintos clientes.",
+    flow: [["Clientes", "Web, escritorio y consola"], ["Gateway", "FastAPI"], ["Módulos", "Python"]],
+    features: [
+      "API gateway con FastAPI",
+      "Módulos separados por responsabilidad",
+      "Clientes web, de escritorio y de consola",
+      "Gestión de PQRS, evidencias e inventarios"
+    ],
+    related: [23]
+  },
+
   3: {
     group: "archivo",
     kind: "web",
@@ -358,14 +457,23 @@ const portfolioData = {
   }
 };
 
-/** Filtros de la cuadrícula "Otros proyectos". */
+/** Orden de aparición: primero el trabajo actual, después el archivo. */
+const portfolioOrder = [19, 22, 18, 21, 20, 16, 17, 23, 24, 11, 13, 8, 14, 12, 9, 15, 10, 3];
+
+/** Filtros del archivo de proyectos. */
 const portfolioFilters = [
   { key: "*", label: "Todos" },
   { key: "web", label: "Web y e-commerce" },
   { key: "movil", label: "Apps móviles" },
+  { key: "plataforma", label: "Plataformas" },
   { key: "cloud", label: "Cloud e IA" }
 ];
 
 function getProjectData(projectId) {
   return portfolioData[projectId] || null;
+}
+
+// Imagen fija de cada video: assets/video/Nombre.mp4 -> assets/img/posters/nombre.webp
+function videoPoster(video) {
+  return "assets/img/posters/" + video.split("/").pop().replace(".mp4", ".webp").toLowerCase();
 }

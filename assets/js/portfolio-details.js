@@ -32,12 +32,8 @@
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute("content", project.summary);
 
-  $("project-kicker").textContent = project.category + " · " + project.client;
   $("project-title").textContent = project.title;
   $("project-lead").textContent = project.summary;
-
-  const tech = $("project-tech");
-  project.technologies.forEach(function (t) { tech.appendChild(el("li", "", t)); });
 
   /* Video (solo si el proyecto tiene) — sin autoplay: pesa varios MB */
   if (project.video) {
@@ -45,11 +41,18 @@
     video.controls = true;
     video.muted = true;
     video.playsInline = true;
-    video.preload = "metadata";
-    video.src = project.video + "#t=0.1";
+    video.preload = "none";
+    video.poster = videoPoster(project.video);
+    video.src = project.video;
     video.setAttribute("aria-label", "Demostración de " + project.title);
     $("project-video").appendChild(video);
     $("project-video").hidden = false;
+  }
+
+  /* Recorrido de una petición dentro del sistema */
+  if (project.flow) {
+    $("project-flow").appendChild(window.renderFlow(project.flow));
+    $("project-flow").hidden = false;
   }
 
   /* Texto */
@@ -58,13 +61,7 @@
   $("p-solution").textContent = project.solution;
 
   const features = $("p-features");
-  project.features.forEach(function (f) {
-    const li = el("li");
-    li.appendChild(el("i", "bi bi-check2-circle"));
-    li.lastChild.setAttribute("aria-hidden", "true");
-    li.appendChild(el("span", "", f));
-    features.appendChild(li);
-  });
+  project.features.forEach(function (f) { features.appendChild(el("li", "", f)); });
 
   /* Ficha */
   const facts = $("p-facts");
@@ -87,11 +84,12 @@
     return a;
   }
 
-  fact("Cliente u organización", project.client);
+  if (project.client) fact("Cliente u organización", project.client);
   fact("Categoría", project.category);
   if (project.role) fact("Mi rol", project.role);
   if (project.period) fact("Periodo", project.period);
   if (project.access) fact("Acceso", project.access);
+  fact("Tecnologías", project.technologies.join(", "));
   if (project.projectUrl) fact("Proyecto", link(project.projectUrl, "Ver proyecto"));
   if (project.repository) fact("Repositorio", link(project.repository, "Ver código"));
 
@@ -108,18 +106,12 @@
     fact("Relacionado", wrap);
   }
 
-  /* Siguiente proyecto: primero los actuales, luego el archivo, en círculo */
-  const order = Object.keys(portfolioData).map(Number).sort(function (a, b) {
-    const ga = portfolioData[a].group === "actual" ? 0 : 1;
-    const gb = portfolioData[b].group === "actual" ? 0 : 1;
-    return ga - gb;
-  });
-  const next = getProjectData(order[(order.indexOf(id) + 1) % order.length]);
-  const nextId = order[(order.indexOf(id) + 1) % order.length];
+  /* Siguiente proyecto, en el mismo orden de la portada y en círculo */
+  const nextId = portfolioOrder[(portfolioOrder.indexOf(id) + 1) % portfolioOrder.length];
+  const next = getProjectData(nextId);
   const nextLink = $("next-project");
   nextLink.href = "portfolio-details.html?id=" + nextId;
   $("next-title").textContent = next.title;
 
-  $("project-hero").hidden = false;
-  $("project-detail").hidden = false;
+  $("project").hidden = false;
 })();

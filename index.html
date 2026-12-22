@@ -9,8 +9,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>document.documentElement.classList.add('js');</script>
 
-  <title>Cristian Reyes · Desarrollador Full Stack y Mobile | React Native, Node.js</title>
-  <meta name="description" content="Desarrollador Full Stack y Mobile en Bogotá. Plataformas internas en Invest in Bogotá y apps móviles offline-first con integración ERP en Global Snopek. React Native, Node.js y automatización con n8n.">
+  <title>Cristian Reyes · Ingeniero de software full stack y móvil</title>
+  <meta name="description" content="Ingeniero de software en Bogotá. Plataformas internas en Invest in Bogotá y apps móviles que funcionan sin internet en Global Snopek. Next.js, React Native, Node.js y PostgreSQL.">
   <meta name="keywords" content="Cristian Reyes, desarrollador full stack, desarrollador mobile, React Native, Node.js, offline-first, integración ERP, n8n, desarrollador Bogotá">
   <meta name="author" content="Cristian Reyes">
 
@@ -49,868 +49,629 @@
   }
   </script>
 
-  <link href="assets/css/fonts.css?v=20261021" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="assets/css/fonts.css?v=20261222" rel="stylesheet">
   <link href="assets/vendor/devicon/devicon.min.css" rel="stylesheet">
-
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=20261215" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261222" rel="stylesheet">
 </head>
 
 <body class="index-page">
 
   <a class="skip-link" href="#main">Saltar al contenido</a>
-  <div class="scroll-progress" aria-hidden="true"></div>
   <canvas id="scene3d" aria-hidden="true"></canvas>
 
-  <header id="header" class="header fixed-top">
-    <div class="container-fluid header-inner">
+  <header id="header" class="header">
+    <a href="#hero" class="logo" aria-label="Cristian Reyes, inicio">Cristian Reyes</a>
 
-      <a href="#hero" class="logo" aria-label="Cristian Reyes, inicio"><span class="sitename">Cristian Reyes</span></a>
+    <nav id="navmenu" class="navmenu" aria-label="Principal">
+      <ul id="navlist">
+        <li><a href="#about">Sobre mí</a></li>
+        <li><a href="#resume">Experiencia</a></li>
+        <li><a href="#portfolio">Proyectos</a></li>
+        <li><a href="#skills">Habilidades</a></li>
+        <li><a href="#practices">Cómo construyo</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact" class="nav-cta">Contactar</a></li>
+      </ul>
+    </nav>
 
-      <nav id="navmenu" class="navmenu" aria-label="Principal">
-        <ul id="navlist">
-          <li><a href="#hero" class="active" aria-current="true">Inicio</a></li>
-          <li><a href="#about">Sobre mí</a></li>
-          <li><a href="#resume">Experiencia</a></li>
-          <li><a href="#portfolio">Proyectos</a></li>
-          <li><a href="#skills">Habilidades</a></li>
-          <li><a href="#services">Servicios</a></li>
-          <li><a href="#blog">Blog</a></li>
-          <li><a href="#contact">Contacto</a></li>
-        </ul>
-      </nav>
-
-      <a href="#contact" class="btn-nav-cta d-none d-xl-inline-flex">Contactar</a>
-
-      <div class="header-social-links">
-        <a href="https://www.linkedin.com/in/cristian-johan-reyes-gutierrez-751bb22b0/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/Cristian1443" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
-      </div>
-
-      <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="navlist" aria-label="Abrir menú"><i class="bi bi-list" aria-hidden="true"></i></button>
-
-    </div>
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="navlist" aria-label="Abrir menú"><i class="bi bi-list" aria-hidden="true"></i></button>
   </header>
 
   <main id="main">
 
-    <!-- Hero -->
-    <section id="hero" class="hero section dark-background">
-      <span class="hero-orb hero-orb-a" aria-hidden="true"></span>
-      <span class="hero-orb hero-orb-b" aria-hidden="true"></span>
-      <span class="hero-spot" aria-hidden="true"></span>
-      <div class="hero-container">
+    <!-- Inicio -->
+    <section id="hero" class="place hero" data-place="Inicio">
+      <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="hero-eyebrow"><span class="dot"></span> Disponible de inmediato · Bogotá, Colombia</span>
           <h1>Cristian Reyes</h1>
-          <p class="hero-lead">Desarrollador Full Stack y de apps móviles.<br>Construyo <span class="swap" data-swap><span class="is-active">plataformas internas</span><span>apps offline-first</span><span>integraciones con ERP</span><span>automatizaciones con n8n</span></span></p>
-          <ul class="hero-now" aria-label="Trabajo actual">
-            <li><strong>Invest in Bogotá</strong> · desarrollo full stack</li>
-            <li><strong>Global Snopek</strong> · apps móviles con React Native</li>
-          </ul>
-          <div class="hero-actions">
-            <a href="#portfolio" class="btn-primary-solid">Ver proyectos</a>
-            <a href="#contact" class="btn-ghost">Hablemos</a>
+          <p class="hero-lead">Ingeniero de software en Bogotá. Construyo plataformas internas, apps móviles que funcionan sin internet e integraciones con ERP.</p>
+          <div class="actions">
+            <a href="#portfolio" class="btn btn-main">Ver proyectos</a>
+            <a href="assets/pdf/software.pdf" class="btn btn-soft" download="Cristian_Reyes_CV.pdf">Descargar CV</a>
           </div>
+          <p class="hero-now">Hoy trabajo con <strong>Invest in Bogotá</strong> y <strong>Global Snopek</strong>, en Argentina.</p>
         </div>
 
-        <figure class="hero-photo" aria-label="Fotos de Cristian Reyes">
-          <img class="is-on" src="assets/img/hero-ue.webp" width="880" height="1100" alt="Cristian Reyes con los brazos cruzados frente al logo de Uniempresarial">
-          <img src="assets/img/hero-escaleras.webp" width="880" height="1100" decoding="async" alt="Retrato de Cristian Reyes en unas escaleras">
+        <div class="stage hero-stage" aria-hidden="true"></div>
+
+        <figure class="hero-photo">
+          <img src="assets/img/hero-ue.webp" width="880" height="1100" fetchpriority="high" alt="Cristian Reyes con los brazos cruzados frente al logo de Uniempresarial">
         </figure>
-
-        <a href="#about" class="btn-scroll" aria-label="Ir a Sobre mí"><i class="bi bi-chevron-down" aria-hidden="true"></i></a>
       </div>
+      <a href="#about" class="place-next"><span class="only-journey">Gira la rueda para viajar a</span><span class="no-journey">Siguiente:</span> <strong>Sobre mí</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
     </section>
-
-    <!-- Franja de tecnologías -->
-    <div class="marquee" aria-label="Tecnologías con las que trabajo">
-      <div class="marquee-track">
-        <ul class="marquee-list">
-          <li><i class="devicon-react-original" aria-hidden="true"></i> React Native</li>
-          <li><i class="devicon-nodejs-plain" aria-hidden="true"></i> Node.js</li>
-          <li><i class="devicon-typescript-plain" aria-hidden="true"></i> TypeScript</li>
-          <li><i class="devicon-javascript-plain" aria-hidden="true"></i> JavaScript</li>
-          <li><i class="devicon-angularjs-plain" aria-hidden="true"></i> Angular</li>
-          <li><i class="devicon-express-original" aria-hidden="true"></i> Express</li>
-          <li><i class="devicon-mysql-plain" aria-hidden="true"></i> MySQL</li>
-          <li><i class="devicon-mongodb-plain" aria-hidden="true"></i> MongoDB</li>
-          <li><i class="devicon-postgresql-plain" aria-hidden="true"></i> PostgreSQL</li>
-          <li><i class="devicon-amazonwebservices-original" aria-hidden="true"></i> AWS</li>
-          <li><i class="devicon-azure-plain" aria-hidden="true"></i> Azure</li>
-          <li><i class="devicon-docker-plain" aria-hidden="true"></i> Docker</li>
-          <li><i class="devicon-git-plain" aria-hidden="true"></i> Git</li>
-          <li><i class="devicon-figma-plain" aria-hidden="true"></i> Figma</li>
-          <li><i class="bi bi-diagram-2" aria-hidden="true"></i> n8n</li>
-          <li><i class="bi bi-wifi-off" aria-hidden="true"></i> Offline-first</li>
-        </ul>
-      </div>
-    </div>
 
     <!-- Sobre mí -->
-    <section id="about" class="about section">
-      <div class="container section-title" data-reveal>
-        <span class="eyebrow">Sobre mí</span>
-        <h2>Full stack, móvil y automatización</h2>
-        <p>Ingeniero de Software con experiencia real en proyectos locales e internacionales.</p>
-      </div>
+    <section id="about" class="place about" data-place="Sobre mí">
+      <div class="wrap about-grid">
+        <div class="about-photos" data-reveal="left">
+          <img class="p1" src="assets/img/cristian-perfil.webp" width="720" height="1078" loading="lazy" decoding="async" alt="Retrato de Cristian Reyes">
+          <img class="p2" src="assets/img/blog-makers.webp" width="960" height="720" loading="lazy" decoding="async" alt="Grupo del programa Makers con sus certificados">
+          <img class="p3" src="assets/img/blog-liderazgo.webp" width="960" height="720" loading="lazy" decoding="async" alt="Cristian con su equipo en un evento">
+        </div>
 
-      <div class="container">
-        <div class="row gy-5 align-items-center">
-          <div class="col-lg-6" data-reveal="left">
-            <div class="about-mosaic">
-              <figure class="m1"><img src="assets/img/cristian-perfil.webp" width="720" height="1078" loading="lazy" decoding="async" alt="Retrato de Cristian Reyes"></figure>
-              <figure class="m2"><img src="assets/img/blog-makers.webp" width="960" height="720" loading="lazy" decoding="async" alt="Grupo del programa Makers con sus certificados"></figure>
-              <figure class="m3"><img src="assets/img/blog-liderazgo.webp" width="960" height="720" loading="lazy" decoding="async" alt="Cristian con su equipo en un evento"></figure>
-            </div>
+        <div class="about-body">
+          <div class="head-split">
+            <h2 data-reveal>Del servidor al bolsillo</h2>
+            <div class="stage about-stage" aria-hidden="true"></div>
           </div>
+          <p data-reveal>Soy ingeniero de software de Uniempresarial, graduado en diciembre de 2026. Trabajo con equipos de Colombia y Argentina, y me ocupo del recorrido completo: la interfaz, el servidor, los datos y lo que pasa cuando se cae la conexión.</p>
+          <p data-reveal>Antes de llegar a Invest in Bogotá lideré el frontend de la fábrica de software de mi universidad, con proyectos para la Cámara de Comercio de Bogotá. Busco un equipo donde lo que construya le ahorre trabajo real a la gente.</p>
 
-          <div class="col-lg-6 content" data-reveal="right">
-            <span class="about-availability"><span class="dot"></span> Ingeniero de Software · disponible de inmediato</span>
-            <h3>Desarrollador Full Stack y Mobile</h3>
-            <p>Desarrollador full stack con experiencia en proyectos locales e internacionales (Argentina). Me especializo en apps móviles, integración con ERP, frontend escalable y automatización de procesos, con trabajo para la Cámara de Comercio de Bogotá y empresas de alcance internacional.</p>
-            <p>Ingeniero de Software graduado de Uniempresarial (diciembre de 2026). Trabajo con React, Angular, Node.js y n8n, y combino liderazgo técnico con metodologías ágiles. Busco un equipo donde pueda aportar soluciones que mejoren la eficiencia operativa y comercial.</p>
+          <ul class="figures" data-reveal-group>
+            <li><strong>3+</strong><span>años en proyectos reales, desde 2023</span></li>
+            <li><strong id="project-total">18</strong><span>proyectos explicados en este sitio</span></li>
+            <li><strong>5+</strong><span>clientes y entidades en dos países</span></li>
+          </ul>
 
-            <dl class="facts">
-              <div><dt>Ciudad</dt><dd>Bogotá, Colombia</dd></div>
-              <div><dt>Formación</dt><dd>Ingeniería de Software · Uniempresarial (graduado, 2026)</dd></div>
-              <div><dt>Idiomas</dt><dd>Español nativo · Inglés B1</dd></div>
-              <div><dt>Disponibilidad</dt><dd>Inmediata · contrato o freelance</dd></div>
-              <div><dt>Correo</dt><dd><a href="mailto:cr59828@gmail.com">cr59828@gmail.com</a></dd></div>
-              <div><dt>Teléfono</dt><dd><a href="tel:+573006136656">+57 300 613 6656</a></dd></div>
-              <div><dt>GitHub</dt><dd><a href="https://github.com/Cristian1443" target="_blank" rel="noopener">@Cristian1443</a></dd></div>
-              <div><dt>Linktree</dt><dd><a href="https://linktr.ee/Cristian_Reyes" target="_blank" rel="noopener">linktr.ee/Cristian_Reyes</a></dd></div>
-            </dl>
-
-            <a href="assets/pdf/software.pdf" class="btn-primary-solid" download="Cristian_Reyes_CV.pdf">
-              <i class="bi bi-download" aria-hidden="true"></i> Descargar CV
-            </a>
-          </div>
+          <dl class="facts" data-reveal>
+            <div><dt>Disponibilidad</dt><dd>Inmediata, por contrato o freelance</dd></div>
+            <div><dt>Ciudad</dt><dd>Bogotá, presencial o remoto</dd></div>
+            <div><dt>Idiomas</dt><dd>Español nativo, inglés B1</dd></div>
+            <div><dt>Correo</dt><dd><a href="mailto:cr59828@gmail.com">cr59828@gmail.com</a></dd></div>
+          </dl>
         </div>
       </div>
-    </section>
-
-    <!-- Resultados -->
-    <section id="stats" class="stats section light-background">
-      <div class="container section-title" data-reveal>
-        <span class="eyebrow">Resultados</span>
-        <h2>La experiencia en números</h2>
-        <p>Lo que respalda el trabajo detrás de cada proyecto.</p>
-      </div>
-      <div class="container">
-        <div class="row gy-4" data-reveal-group="zoom">
-          <div class="col-lg-3 col-6">
-            <div class="stat-card">
-              <span class="stat-number" data-count="3" data-suffix="+">3+</span>
-              <p class="stat-label">Años de experiencia</p>
-              <p class="stat-context">Proyectos reales desde 2023.</p>
-            </div>
-          </div>
-          <div class="col-lg-3 col-6">
-            <div class="stat-card">
-              <span class="stat-number" data-count="15" data-suffix="+">15+</span>
-              <p class="stat-label">Proyectos</p>
-              <p class="stat-context">Web, apps, plataformas y cloud.</p>
-            </div>
-          </div>
-          <div class="col-lg-3 col-6">
-            <div class="stat-card">
-              <span class="stat-number" data-count="5" data-suffix="+">5+</span>
-              <p class="stat-label">Clientes y entidades</p>
-              <p class="stat-context">Invest in Bogotá, Global Snopek, CCB, Minority Chamber y Uniempresarial.</p>
-            </div>
-          </div>
-          <div class="col-lg-3 col-6">
-            <div class="stat-card">
-              <span class="stat-number" data-count="20" data-suffix="+">20+</span>
-              <p class="stat-label">Tecnologías</p>
-              <p class="stat-context">De React Native y Node.js a n8n y Bluetooth.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cómo trabajo: el comprobante y el modo sin internet -->
-    <section id="offline" class="offline section dark-background">
-      <div class="container">
-        <div class="row gy-5 align-items-start">
-
-          <div class="col-xl-5 col-lg-6" data-reveal="left">
-            <div class="section-title">
-              <span class="eyebrow">Cómo trabajo</span>
-              <h2>Vender sin internet</h2>
-              <p>Así trabajan las apps móviles que desarrollo para Global Snopek: la venta se guarda en el teléfono, el comprobante sale por Bluetooth y todo se sincroniza con el ERP cuando vuelve la conexión.</p>
-            </div>
-            <div class="offline-demo">
-              <button class="switch" id="net-switch" type="button" role="switch" aria-checked="false">
-                <span class="switch-track"><span class="switch-knob"></span></span>
-                <span id="net-label">Internet apagado</span>
-              </button>
-              <button class="btn-primary-solid" id="sale-btn" type="button">Registrar una venta</button>
-              <p class="offline-note">Pruébalo: registra ventas sin internet, enciéndelo y mira cómo se sincronizan.</p>
-            </div>
-          </div>
-
-          <div class="col-xl-3 d-none d-xl-block" aria-hidden="true">
-            <div class="phone-stage"></div>
-          </div>
-
-          <div class="col-xl-4 col-lg-6" data-reveal="right">
-            <div class="slip" id="slip">
-              <p class="slip-title">Comprobante de venta · demostración</p>
-
-              <h3>Sin conexión</h3>
-              <ul class="slip-rows">
-                <li><span class="what">Guardar el pedido en el teléfono</span><span class="dots" aria-hidden="true"></span><span class="val">SQLite / Realm</span></li>
-                <li><span class="what">Descontar del inventario local</span><span class="dots" aria-hidden="true"></span><span class="val">al instante</span></li>
-                <li><span class="what">Imprimir el comprobante</span><span class="dots" aria-hidden="true"></span><span class="val">Bluetooth o USB</span></li>
-              </ul>
-
-              <h3>Al volver la conexión</h3>
-              <ul class="slip-rows">
-                <li><span class="what">Enviar los pedidos al ERP</span><span class="dots" aria-hidden="true"></span><span class="val">en segundo plano</span></li>
-                <li><span class="what">Traer inventario y precios</span><span class="dots" aria-hidden="true"></span><span class="val">en ambos sentidos</span></li>
-              </ul>
-
-              <h3>Ventas de esta sesión</h3>
-              <ul class="slip-rows slip-sales" id="sales" aria-live="polite"></ul>
-              <p class="slip-empty" id="sales-empty">Todavía no hay ventas. Registra una.</p>
-
-              <div class="slip-total"><span>Nada se pierde, haya o no internet</span><span id="sales-status">0 pendientes</span></div>
-            </div>
-          </div>
-
-        </div>
-      </div>
+      <a href="#resume" class="place-next">Siguiente: <strong>Experiencia</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
     </section>
 
     <!-- Experiencia -->
-    <section id="resume" class="resume section">
-      <div class="container section-title" data-reveal>
-        <span class="eyebrow">Experiencia</span>
-        <h2>Dónde he trabajado</h2>
-        <p>Soluciones eficientes y seguras, desde plataformas internas hasta apps móviles en producción.</p>
-      </div>
+    <section id="resume" class="place resume" data-place="Experiencia">
+      <div class="wrap resume-grid">
+        <div>
+          <h2 data-reveal>Dónde he trabajado</h2>
 
-      <div class="container">
-        <div class="row gy-5">
+          <div class="jobs" data-reveal>
+            <div class="job" data-open="true">
+              <h3><button class="job-toggle" type="button" aria-expanded="true" aria-controls="r1">
+                <span class="job-role">Contratista de desarrollo full stack</span>
+                <span class="job-meta">Invest in Bogotá. Julio 2026 – presente; antes pasante, enero – junio 2026</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button></h3>
+              <div class="job-body" id="r1"><div>
+                <ul>
+                  <li>Plataformas internas de punta a punta: interfaz, servidor, base de datos e integraciones.</li>
+                  <li>De pasante a contratista en seis meses, con más autonomía sobre todo el ciclo de desarrollo.</li>
+                  <li>Trabajo directo con las áreas de la entidad que usan cada herramienta.</li>
+                </ul>
+                <p class="job-links"><a href="portfolio-details.html?id=19">Gestión del desempeño</a> <a href="portfolio-details.html?id=22">Ventanilla Digital</a> <a href="portfolio-details.html?id=18">Compras y contratación</a></p>
+              </div></div>
+            </div>
 
-          <div class="col-lg-7" data-reveal-group>
-            <h3 class="resume-title">Experiencia profesional</h3>
-            <div class="resume-item" data-open="true">
-              <h4><button class="resume-toggle" type="button" aria-expanded="true" aria-controls="r1">
-                <span class="resume-head"><span class="rt">Contratista de desarrollo full stack</span><span class="resume-meta"><strong>Invest in Bogotá</strong> · Julio 2026 – presente · antes, pasante (enero – junio 2026)</span></span>
+            <div class="job" data-open="false">
+              <h3><button class="job-toggle" type="button" aria-expanded="false" aria-controls="r2">
+                <span class="job-role">Desarrollador de apps móviles, React Native</span>
+                <span class="job-meta">Global Snopek, Argentina. Octubre 2025 – presente, remoto</span>
                 <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button></h4>
-              <div class="resume-body" id="r1"><div>
+              </button></h3>
+              <div class="job-body" id="r2"><div>
                 <ul>
-                  <li><strong>Desarrollo full stack:</strong> plataformas y herramientas digitales internas de la entidad: frontend, backend e integraciones con el stack JavaScript/Node.js.</li>
-                  <li><strong>Crecimiento interno:</strong> de pasante a contratista tras seis meses de aporte técnico, con mayor autonomía sobre el ciclo completo de desarrollo.</li>
-                  <li><strong>Trabajo interdisciplinario:</strong> colaboración con equipos de la entidad en iniciativas de transformación digital para la promoción de inversión y comercio exterior de Bogotá.</li>
+                  <li>4Ventas: gestión comercial que funciona sin internet y se sincroniza con el ERP al reconectar.</li>
+                  <li>Impresión de comprobantes desde el celular, por Bluetooth o USB.</li>
+                  <li>OPOX: app y servidor para preparar oposiciones con un tutor de inteligencia artificial.</li>
+                  <li>Mejoras de rendimiento y soporte a las aplicaciones que ya están en uso.</li>
                 </ul>
-                <div class="resume-projects">
-                  <span>Proyectos:</span>
-                  <a href="portfolio-details.html?id=18">Compras y contratación <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                  <a href="portfolio-details.html?id=19">Gestión humana <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                </div>
+                <p class="job-links"><a href="portfolio-details.html?id=21">4Ventas</a> <a href="portfolio-details.html?id=20">OPOX</a></p>
               </div></div>
             </div>
-            <div class="resume-item" data-open="true">
-              <h4><button class="resume-toggle" type="button" aria-expanded="true" aria-controls="r2">
-                <span class="resume-head"><span class="rt">Desarrollador de aplicaciones móviles (React Native)</span><span class="resume-meta"><strong>Global Snopek (Argentina)</strong> · Octubre 2025 – presente · remoto</span></span>
+
+            <div class="job" data-open="false">
+              <h3><button class="job-toggle" type="button" aria-expanded="false" aria-controls="r3">
+                <span class="job-role">Líder de desarrollo frontend</span>
+                <span class="job-meta">FUSoft, fábrica de software de Uniempresarial. Enero – julio 2025</span>
                 <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button></h4>
-              <div class="resume-body" id="r2"><div>
+              </button></h3>
+              <div class="job-body" id="r3"><div>
                 <ul>
-                  <li><strong>Arquitectura offline-first:</strong> app móvil con operación 100 % offline y bases de datos locales (SQLite/Realm) para garantizar la continuidad sin internet.</li>
-                  <li><strong>Sincronización con ERP:</strong> lógica bidireccional que asegura la integridad de inventarios y ventas al reconectar con el servidor central.</li>
-                  <li><strong>Integración de hardware:</strong> impresión matricial y térmica por Bluetooth/USB para emitir facturas y recibos desde la app.</li>
-                  <li><strong>Mantenimiento y soporte:</strong> mejoras de rendimiento y soporte a aplicaciones legacy del ecosistema para el equipo de ventas en campo.</li>
+                  <li>Coordinación de un equipo multidisciplinario en soluciones para la Cámara de Comercio de Bogotá.</li>
+                  <li>Interfaces en React y Astro, con componentes reutilizables y servicios en Node.js.</li>
+                  <li>Planificación, estimaciones, asignación de tareas y seguimiento con SCRUM.</li>
                 </ul>
-                <div class="resume-projects">
-                  <span>Proyectos:</span>
-                  <a href="portfolio-details.html?id=20">OPOX <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                  <a href="portfolio-details.html?id=21">4ventas <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                </div>
+                <p class="job-links"><a href="portfolio-details.html?id=9">Fusoft</a> <a href="portfolio-details.html?id=16">Relacionamiento CCB</a></p>
               </div></div>
             </div>
-            <div class="resume-item" data-open="false">
-              <h4><button class="resume-toggle" type="button" aria-expanded="false" aria-controls="r3">
-                <span class="resume-head"><span class="rt">Frontend Developer Lead (UI/UX y arquitectura escalable)</span><span class="resume-meta"><strong>FUsoft · Uniempresarial</strong> · Enero – julio 2025</span></span>
+
+            <div class="job" data-open="false">
+              <h3><button class="job-toggle" type="button" aria-expanded="false" aria-controls="r4">
+                <span class="job-role">Web master y automatizaciones</span>
+                <span class="job-meta">Bisutería Beads y Ebenezer Bisutería. 2025 – presente</span>
                 <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button></h4>
-              <div class="resume-body" id="r3"><div>
+              </button></h3>
+              <div class="job-body" id="r4"><div>
                 <ul>
-                  <li><strong>Liderazgo frontend:</strong> diseño, desarrollo y gestión de proyectos frontend con foco en experiencia de usuario y escalabilidad.</li>
-                  <li><strong>Coordinación multidisciplinaria:</strong> equipo para proyectos institucionales de alto impacto, como soluciones para la Cámara de Comercio de Bogotá.</li>
-                  <li><strong>Interfaces modernas:</strong> React y Astro integrados con servicios backend en Node.js.</li>
-                  <li><strong>Arquitectura escalable:</strong> componentes reutilizables y estilos UI consistentes, fáciles de mantener.</li>
-                  <li><strong>Gestión técnica:</strong> planificación, estimaciones, asignación de tareas y seguimiento ágil con SCRUM.</li>
-                  <li><strong>Calidad y despliegue:</strong> calidad de código, experiencia de usuario y despliegue eficiente.</li>
-                </ul>
-                <div class="resume-projects">
-                  <span>Proyectos:</span>
-                  <a href="portfolio-details.html?id=9">Fusoft <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                  <a href="portfolio-details.html?id=16">Relacionamiento CCB <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                </div>
-              </div></div>
-            </div>
-            <div class="resume-item" data-open="false">
-              <h4><button class="resume-toggle" type="button" aria-expanded="false" aria-controls="r4">
-                <span class="resume-head"><span class="rt">Web master y desarrollador de automatizaciones</span><span class="resume-meta"><strong>Bisutería Beads y Ebenezer Bisutería</strong> · 2025 – presente</span></span>
-                <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button></h4>
-              <div class="resume-body" id="r4"><div>
-                <ul>
-                  <li><strong>Administración web:</strong> gestión integral de los sitios y la presencia digital de ambas marcas: catálogo, contenido y mantenimiento técnico.</li>
-                  <li><strong>Automatización de flujos:</strong> procesos críticos y de marketing con n8n y SendPulse, para reducir la carga operativa manual.</li>
-                  <li><strong>Integración de sistemas:</strong> soluciones para optimizar la comunicación con clientes y la gestión de datos internos.</li>
+                  <li>Catálogo, contenido y mantenimiento técnico de los sitios de ambas marcas.</li>
+                  <li>Procesos de operación y mercadeo automatizados con n8n y SendPulse.</li>
+                  <li>Integraciones para atender clientes y ordenar los datos internos.</li>
                 </ul>
               </div></div>
             </div>
-            <div class="resume-item" data-open="false">
-              <h4><button class="resume-toggle" type="button" aria-expanded="false" aria-controls="r5">
-                <span class="resume-head"><span class="rt">Desarrollo full stack</span><span class="resume-meta"><strong>Minority Chamber of Commerce</strong> · 2024 – 2025</span></span>
+
+            <div class="job" data-open="false">
+              <h3><button class="job-toggle" type="button" aria-expanded="false" aria-controls="r5">
+                <span class="job-role">Desarrollo full stack</span>
+                <span class="job-meta">Minority Chamber of Commerce. 2024 – 2025</span>
                 <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button></h4>
-              <div class="resume-body" id="r5"><div>
+              </button></h3>
+              <div class="job-body" id="r5"><div>
                 <ul>
-                  <li>Soporte al desarrollo y mantenimiento de plataformas web con Angular, Spring Boot y Laravel.</li>
-                  <li>Optimización de consultas MySQL: tiempos de carga 30 % menores.</li>
-                  <li>Componentes reutilizables en el frontend e integración fluida con el equipo de backend.</li>
-                  <li>Ajustes de infraestructura para estabilidad, rendimiento y seguridad en producción.</li>
+                  <li>Plataformas web con Angular, Spring Boot y Laravel.</li>
+                  <li>Consultas MySQL optimizadas: tiempos de carga 30 % menores.</li>
+                  <li>Ajustes de infraestructura para estabilidad, rendimiento y seguridad.</li>
                 </ul>
               </div></div>
             </div>
-            <div class="resume-item" data-open="false">
-              <h4><button class="resume-toggle" type="button" aria-expanded="false" aria-controls="r6">
-                <span class="resume-head"><span class="rt">Desarrollo web y automatización</span><span class="resume-meta"><strong>Kaniluu, cadena de heladerías</strong> · 2023 – 2025</span></span>
+
+            <div class="job" data-open="false">
+              <h3><button class="job-toggle" type="button" aria-expanded="false" aria-controls="r6">
+                <span class="job-role">Desarrollo web y automatización</span>
+                <span class="job-meta">Kaniluu, cadena de heladerías. 2023 – 2025</span>
                 <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button></h4>
-              <div class="resume-body" id="r6"><div>
+              </button></h3>
+              <div class="job-body" id="r6"><div>
                 <ul>
-                  <li>Carta digital responsiva con HTML, CSS y JavaScript que facilitó los pedidos online.</li>
-                  <li>Integración con MySQL para control de inventario y sincronización con servicios de domicilio.</li>
-                  <li>Automatización de procesos administrativos y de gestión de productos con scripts a la medida.</li>
-                  <li>Mantenimiento técnico y actualización de la plataforma.</li>
+                  <li>Carta digital responsiva que facilitó los pedidos en línea.</li>
+                  <li>Inventario en MySQL, sincronizado con los servicios de domicilio.</li>
+                  <li>Scripts a la medida para tareas administrativas y gestión de productos.</li>
                 </ul>
               </div></div>
             </div>
           </div>
+        </div>
 
-          <div class="col-lg-5" data-reveal-group>
-            <h3 class="resume-title">Educación y certificaciones</h3>
-            <div class="resume-item">
-              <h4>Ingeniería de Software</h4>
-              <p class="resume-meta"><strong>Uniempresarial</strong> · graduado, diciembre 2026</p>
-            </div>
-            <div class="resume-item">
-              <h4>Bachiller académico</h4>
-              <p class="resume-meta"><strong>Florentino González</strong> · 2022</p>
-            </div>
-            <div class="resume-item">
-              <h4>Oracle APEX (cloud)</h4>
-              <p class="resume-meta">2025</p>
-            </div>
-            <div class="resume-item">
-              <h4>Ingeniería multicloud</h4>
-              <p class="resume-meta"><strong>Aviatrix</strong> · 2024</p>
-            </div>
-            <div class="resume-item">
-              <h4>Introduction to Cloud 101</h4>
-              <p class="resume-meta"><strong>AWS Educate</strong> · 2024</p>
-            </div>
-            <div class="resume-item">
-              <h4>Unity Essentials Pathway</h4>
-              <p class="resume-meta"><strong>Unity</strong> · 2023</p>
-            </div>
-
-            <h3 class="resume-title resume-title-spaced">Referencias</h3>
-            <div class="resume-item">
-              <ul>
-                <li>Nathalia Montaño · negocios y relaciones internacionales</li>
-                <li>Santiago García · ingeniero de software</li>
-                <li>Cesar Guerrero · ingeniero de sistemas, director de FUSoft</li>
-                <li>Andrea Rogelis · ingeniera industrial</li>
-              </ul>
-              <p class="resume-meta">Los datos de contacto de mis referencias se comparten bajo solicitud.</p>
-            </div>
-          </div>
-
+        <div class="resume-side">
+          <div class="stage resume-stage" aria-hidden="true"></div>
+          <h3 data-reveal>Formación</h3>
+          <ul class="studies" data-reveal>
+            <li><strong>Ingeniería de Software</strong><span>Uniempresarial, graduado en diciembre de 2026</span></li>
+            <li><strong>Oracle APEX en la nube</strong><span>2025</span></li>
+            <li><strong>Ingeniería multicloud</strong><span>Aviatrix, 2024</span></li>
+            <li><strong>Introduction to Cloud 101</strong><span>AWS Educate, 2024</span></li>
+            <li><strong>Unity Essentials Pathway</strong><span>Unity, 2023</span></li>
+          </ul>
         </div>
       </div>
+      <a href="#portfolio" class="place-next">Siguiente: <strong>Proyectos</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
     </section>
 
     <!-- Proyectos -->
-    <section id="portfolio" class="portfolio section">
-      <div class="container section-title" data-reveal>
-        <span class="eyebrow">Proyectos</span>
-        <h2>Lo que he construido</h2>
-        <p>Primero el trabajo en el que estoy hoy; después, los proyectos anteriores con su demostración.</p>
-      </div>
-
-      <div class="container">
-
-        <div class="portfolio-group">
-          <div class="group-head" data-reveal>
-            <div>
-              <h3>Trabajo actual</h3>
-              <p>Plataformas y aplicaciones en las que trabajo hoy, en Invest in Bogotá y Global Snopek.</p>
-            </div>
+    <section id="portfolio" class="place portfolio" data-place="Proyectos">
+      <div class="wrap">
+        <div class="head-split">
+          <div>
+            <h2 data-reveal>Lo que construyo hoy</h2>
+            <p class="lead" data-reveal>Elige un sistema y mira por dónde pasa cada petición.</p>
           </div>
-          <div class="case-grid" id="case-grid"></div>
+          <div class="stage head-stage" aria-hidden="true"></div>
         </div>
 
-        <div class="portfolio-group">
-          <div class="group-head" data-reveal>
-            <div>
-              <h3>Otros proyectos</h3>
-              <p>Sitios, tiendas, apps e infraestructura. Abre una tarjeta para ver el caso completo.</p>
-            </div>
-            <div class="filters" id="project-filters" role="group" aria-label="Filtrar proyectos"></div>
-          </div>
-          <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
-          <div class="project-grid" id="project-grid"></div>
+        <div class="cases" data-reveal>
+          <div class="case-tabs" id="case-tabs" role="tablist" aria-label="Proyectos actuales"></div>
+          <div class="case-panels" id="case-panels"></div>
         </div>
 
         <noscript>
-          <p style="margin-top:32px">Activa JavaScript para ver los proyectos, o abre directamente:
+          <p>Activa JavaScript para ver los proyectos aquí, o ábrelos directamente:
+            <a href="portfolio-details.html?id=19">Gestión del desempeño</a>,
+            <a href="portfolio-details.html?id=22">Ventanilla Digital</a>,
             <a href="portfolio-details.html?id=18">Compras y contratación</a>,
-            <a href="portfolio-details.html?id=19">Gestión humana</a>,
-            <a href="portfolio-details.html?id=20">OPOX</a>,
-            <a href="portfolio-details.html?id=21">4ventas</a>.</p>
+            <a href="portfolio-details.html?id=21">4Ventas</a>,
+            <a href="portfolio-details.html?id=20">OPOX</a>.</p>
         </noscript>
-
       </div>
+      <a href="#offline" class="place-next">Siguiente: <strong>Sin conexión</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+    </section>
+
+    <!-- Demostración: vender sin internet -->
+    <section id="offline" class="place offline" data-place="Sin conexión">
+      <div class="wrap offline-grid">
+        <div>
+          <h2 data-reveal>Vender sin internet</h2>
+          <p class="lead" data-reveal>Así funcionan las apps de venta que desarrollo: la venta se guarda en el teléfono, el comprobante se imprime y todo llega al ERP cuando vuelve la conexión.</p>
+          <div class="offline-demo" data-reveal>
+            <button class="switch" id="net-switch" type="button" role="switch" aria-checked="false">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+              <span id="net-label">Internet apagado</span>
+            </button>
+            <button class="btn btn-main" id="sale-btn" type="button">Registrar una venta</button>
+          </div>
+          <p class="note" data-reveal>Registra un par de ventas sin internet, enciéndelo y mira cómo se sincronizan en el teléfono.</p>
+        </div>
+
+        <div class="stage offline-stage" aria-hidden="true"></div>
+
+        <div class="slip" id="slip" data-reveal="right">
+          <p class="slip-title">Comprobante de demostración</p>
+          <h3>Sin conexión</h3>
+          <ul class="slip-rows">
+            <li><span>Guardar el pedido</span><span class="val">en el teléfono</span></li>
+            <li><span>Descontar inventario</span><span class="val">al instante</span></li>
+            <li><span>Imprimir comprobante</span><span class="val">Bluetooth o USB</span></li>
+          </ul>
+          <h3>Al volver la conexión</h3>
+          <ul class="slip-rows">
+            <li><span>Enviar pedidos al ERP</span><span class="val">en segundo plano</span></li>
+            <li><span>Traer inventario y precios</span><span class="val">en ambos sentidos</span></li>
+          </ul>
+          <h3>Ventas de esta sesión</h3>
+          <ul class="slip-rows slip-sales" id="sales" aria-live="polite"></ul>
+          <p class="slip-empty" id="sales-empty">Todavía no hay ventas. Registra una.</p>
+          <p class="slip-total"><span>Nada se pierde</span><span id="sales-status">0 pendientes</span></p>
+        </div>
+      </div>
+      <a href="#archive" class="place-next">Siguiente: <strong>Archivo</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+    </section>
+
+    <!-- Archivo de proyectos -->
+    <section id="archive" class="place archive" data-place="Archivo">
+      <div class="wrap">
+        <div class="head-split">
+          <div>
+            <h2 data-reveal>Archivo de proyectos</h2>
+            <div class="filters" id="project-filters" role="group" aria-label="Filtrar proyectos" data-reveal></div>
+          </div>
+          <div class="stage head-stage" aria-hidden="true"></div>
+        </div>
+        <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
+      </div>
+      <div class="project-rail" id="project-grid" tabindex="0" role="region" aria-label="Archivo de proyectos"></div>
+      <div class="wrap rail-controls">
+        <button type="button" class="round-btn" id="rail-prev" aria-label="Proyectos anteriores"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+        <button type="button" class="round-btn" id="rail-next" aria-label="Más proyectos"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <a href="#skills" class="place-next">Siguiente: <strong>Habilidades</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
     </section>
 
     <!-- Habilidades -->
-    <section id="skills" class="skills section">
-      <div class="container section-title" data-reveal>
-        <span class="eyebrow">Habilidades</span>
-        <h2>Herramientas con las que trabajo</h2>
-        <p>Agrupadas por área. Las resaltadas son las que uso hoy en Invest in Bogotá y Global Snopek.</p>
-      </div>
+    <section id="skills" class="place skills" data-place="Habilidades">
+      <div class="wrap">
+        <h2 data-reveal>Herramientas que uso</h2>
+        <p class="lead" data-reveal>En azul, las que uso hoy en Invest in Bogotá y Global Snopek.</p>
 
-      <div class="container">
-        <div class="row gy-4" data-reveal-group>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="skill-card">
-              <h3><i class="bi bi-braces" aria-hidden="true"></i> Lenguajes</h3>
-              <ul class="badges" data-reveal-group="pop">
-                <li class="now"><i class="devicon-javascript-plain colored" aria-hidden="true"></i> JavaScript</li>
-                <li><i class="devicon-typescript-plain colored" aria-hidden="true"></i> TypeScript</li>
-                <li><i class="devicon-java-plain colored" aria-hidden="true"></i> Java</li>
-                <li><i class="devicon-python-plain colored" aria-hidden="true"></i> Python</li>
-                <li><i class="devicon-cplusplus-plain colored" aria-hidden="true"></i> C++</li>
-                <li><i class="devicon-php-plain colored" aria-hidden="true"></i> PHP</li>
-                <li><i class="devicon-mysql-plain colored" aria-hidden="true"></i> SQL</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="skill-card">
-              <h3><i class="bi bi-window-stack" aria-hidden="true"></i> Frontend y móvil</h3>
-              <ul class="badges" data-reveal-group="pop">
-                <li class="now"><i class="devicon-react-original colored" aria-hidden="true"></i> React Native</li>
-                <li><i class="bi bi-app-indicator" aria-hidden="true"></i> Expo</li>
-                <li><i class="devicon-react-original colored" aria-hidden="true"></i> React</li>
-                <li><i class="devicon-angularjs-plain colored" aria-hidden="true"></i> Angular</li>
+        <div class="skills-grid">
+          <div class="skill-col">
+            <div class="skill" data-reveal>
+              <h3>Frontend y móvil</h3>
+              <ul class="tags">
+                <li class="now"><i class="devicon-react-original" aria-hidden="true"></i> React Native</li>
+                <li class="now"><i class="bi bi-phone" aria-hidden="true"></i> Expo</li>
+                <li class="now"><i class="devicon-react-original" aria-hidden="true"></i> React</li>
+                <li class="now"><i class="devicon-nextjs-original" aria-hidden="true"></i> Next.js</li>
+                <li><i class="devicon-angularjs-plain" aria-hidden="true"></i> Angular</li>
                 <li><i class="bi bi-rocket-takeoff" aria-hidden="true"></i> Astro</li>
                 <li><i class="bi bi-wind" aria-hidden="true"></i> Tailwind CSS</li>
-                <li><i class="devicon-bootstrap-plain colored" aria-hidden="true"></i> Bootstrap</li>
+              </ul>
+            </div>
+            <div class="skill" data-reveal>
+              <h3>Backend y datos</h3>
+              <ul class="tags">
+                <li class="now"><i class="devicon-nodejs-plain" aria-hidden="true"></i> Node.js</li>
+                <li class="now"><i class="devicon-express-original" aria-hidden="true"></i> Express</li>
+                <li class="now"><i class="devicon-postgresql-plain" aria-hidden="true"></i> PostgreSQL</li>
+                <li class="now"><i class="bi bi-layers" aria-hidden="true"></i> Prisma</li>
+                <li class="now"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Supabase</li>
+                <li><i class="devicon-mysql-plain" aria-hidden="true"></i> MySQL</li>
+                <li><i class="devicon-mongodb-plain" aria-hidden="true"></i> MongoDB</li>
+                <li><i class="devicon-spring-plain" aria-hidden="true"></i> Spring Boot</li>
+                <li><i class="devicon-laravel-plain" aria-hidden="true"></i> Laravel</li>
+              </ul>
+            </div>
+            <div class="skill" data-reveal>
+              <h3>Lenguajes</h3>
+              <ul class="tags">
+                <li class="now"><i class="devicon-typescript-plain" aria-hidden="true"></i> TypeScript</li>
+                <li class="now"><i class="devicon-javascript-plain" aria-hidden="true"></i> JavaScript</li>
+                <li><i class="devicon-python-plain" aria-hidden="true"></i> Python</li>
+                <li><i class="devicon-java-plain" aria-hidden="true"></i> Java</li>
+                <li><i class="devicon-php-plain" aria-hidden="true"></i> PHP</li>
+                <li><i class="devicon-cplusplus-plain" aria-hidden="true"></i> C++</li>
               </ul>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6">
-            <div class="skill-card">
-              <h3><i class="bi bi-hdd-network" aria-hidden="true"></i> Backend y datos</h3>
-              <ul class="badges" data-reveal-group="pop">
-                <li class="now"><i class="devicon-nodejs-plain colored" aria-hidden="true"></i> Node.js</li>
-                <li><i class="devicon-express-original" aria-hidden="true"></i> Express</li>
-                <li><i class="devicon-spring-plain colored" aria-hidden="true"></i> Spring Boot</li>
-                <li><i class="devicon-laravel-plain colored" aria-hidden="true"></i> Laravel</li>
-                <li><i class="devicon-mysql-plain colored" aria-hidden="true"></i> MySQL</li>
-                <li><i class="devicon-mongodb-plain colored" aria-hidden="true"></i> MongoDB</li>
-                <li><i class="devicon-postgresql-plain colored" aria-hidden="true"></i> PostgreSQL</li>
-              </ul>
-            </div>
-          </div>
+          <div class="stage skills-stage" aria-hidden="true"></div>
 
-          <div class="col-lg-4 col-md-6">
-            <div class="skill-card">
-              <h3><i class="bi bi-wifi-off" aria-hidden="true"></i> Móvil offline y hardware</h3>
-              <ul class="badges" data-reveal-group="pop">
-                <li class="now"><i class="bi bi-wifi-off" aria-hidden="true"></i> Arquitectura offline-first</li>
-                <li class="now"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Sincronización de datos</li>
-                <li class="now"><i class="bi bi-database" aria-hidden="true"></i> SQLite / WatermelonDB</li>
+          <div class="skill-col">
+            <div class="skill" data-reveal>
+              <h3>Sin conexión y hardware</h3>
+              <ul class="tags">
+                <li class="now"><i class="bi bi-wifi-off" aria-hidden="true"></i> Offline-first</li>
+                <li class="now"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Sincronización</li>
+                <li class="now"><i class="bi bi-database" aria-hidden="true"></i> SQLite y WatermelonDB</li>
                 <li class="now"><i class="bi bi-diagram-3" aria-hidden="true"></i> Integración con ERP</li>
-                <li class="now"><i class="bi bi-bluetooth" aria-hidden="true"></i> Bluetooth Low Energy</li>
-                <li class="now"><i class="bi bi-printer" aria-hidden="true"></i> Impresión térmica y matricial</li>
+                <li class="now"><i class="bi bi-bluetooth" aria-hidden="true"></i> Bluetooth</li>
+                <li class="now"><i class="bi bi-printer" aria-hidden="true"></i> Impresión térmica</li>
               </ul>
             </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="skill-card">
-              <h3><i class="bi bi-cloud" aria-hidden="true"></i> Cloud y herramientas</h3>
-              <ul class="badges" data-reveal-group="pop">
-                <li><i class="devicon-amazonwebservices-original colored" aria-hidden="true"></i> AWS Educate</li>
-                <li><i class="devicon-azure-plain colored" aria-hidden="true"></i> Azure</li>
-                <li><i class="bi bi-cloud" aria-hidden="true"></i> Aviatrix</li>
-                <li><i class="devicon-git-plain colored" aria-hidden="true"></i> Git</li>
-                <li><i class="devicon-jira-plain colored" aria-hidden="true"></i> Jira</li>
+            <div class="skill" data-reveal>
+              <h3>Nube y automatización</h3>
+              <ul class="tags">
+                <li class="now"><i class="devicon-docker-plain" aria-hidden="true"></i> Docker</li>
                 <li class="now"><i class="bi bi-diagram-2" aria-hidden="true"></i> n8n</li>
-                <li><i class="bi bi-envelope" aria-hidden="true"></i> SendPulse</li>
-                <li><i class="bi bi-microsoft" aria-hidden="true"></i> Office 365</li>
-                <li><i class="devicon-unity-original" aria-hidden="true"></i> Unity Essentials</li>
+                <li class="now"><i class="bi bi-microsoft" aria-hidden="true"></i> Entra ID</li>
+                <li><i class="devicon-amazonwebservices-original" aria-hidden="true"></i> AWS</li>
+                <li><i class="devicon-azure-plain" aria-hidden="true"></i> Azure</li>
+                <li><i class="bi bi-cloud" aria-hidden="true"></i> Aviatrix</li>
+                <li><i class="devicon-git-plain" aria-hidden="true"></i> Git</li>
               </ul>
             </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="skill-card">
-              <h3><i class="bi bi-people" aria-hidden="true"></i> Diseño y liderazgo</h3>
-              <ul class="badges" data-reveal-group="pop">
-                <li><i class="devicon-figma-plain colored" aria-hidden="true"></i> Figma</li>
+            <div class="skill" data-reveal>
+              <h3>Diseño y equipo</h3>
+              <ul class="tags">
+                <li><i class="devicon-figma-plain" aria-hidden="true"></i> Figma</li>
                 <li><i class="bi bi-vector-pen" aria-hidden="true"></i> Adobe XD</li>
-                <li><i class="bi bi-kanban" aria-hidden="true"></i> SCRUM y metodologías ágiles</li>
-                <li><i class="bi bi-person-check" aria-hidden="true"></i> Liderazgo de equipos</li>
-                <li><i class="bi bi-award" aria-hidden="true"></i> Mentoring técnico</li>
-                <li><i class="bi bi-chat-dots" aria-hidden="true"></i> Comunicación efectiva</li>
+                <li><i class="bi bi-kanban" aria-hidden="true"></i> SCRUM</li>
+                <li><i class="devicon-jira-plain" aria-hidden="true"></i> Jira</li>
+                <li><i class="bi bi-people" aria-hidden="true"></i> Liderazgo técnico</li>
               </ul>
             </div>
           </div>
-
         </div>
       </div>
+      <a href="#practices" class="place-next">Siguiente: <strong>Cómo construyo</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+    </section>
+
+    <!-- Cómo construyo -->
+    <section id="practices" class="place practices" data-place="Cómo construyo">
+      <div class="wrap practices-grid">
+        <div class="practices-head">
+          <h2 data-reveal>Así construyo</h2>
+          <p class="lead" data-reveal>Seis decisiones que repito, y el proyecto donde puedes ver cada una.</p>
+          <div class="stage practices-stage" aria-hidden="true"></div>
+        </div>
+
+        <ul class="practice-list" data-reveal-group>
+          <li>
+            <h3>El negocio, separado de la tecnología</h3>
+            <p>Casos de uso y dominio por un lado; base de datos y servicios externos por el otro. Se puede cambiar uno sin romper el otro.</p>
+            <a href="portfolio-details.html?id=20">OPOX</a>
+          </li>
+          <li>
+            <h3>Cada quien ve lo que le toca</h3>
+            <p>Ingreso con la cuenta corporativa de Microsoft y permisos por rol, revisados en el servidor.</p>
+            <a href="portfolio-details.html?id=19">Gestión del desempeño</a>
+          </li>
+          <li>
+            <h3>Si falla la red, no falla el trabajo</h3>
+            <p>Primero se guarda en el teléfono. Una cola con prioridades y reintentos se encarga del resto.</p>
+            <a href="portfolio-details.html?id=21">4Ventas</a>
+          </li>
+          <li>
+            <h3>Los datos se revisan al entrar</h3>
+            <p>TypeScript en todo el recorrido y validación con Zod antes de guardar cualquier cosa.</p>
+            <a href="portfolio-details.html?id=19">Gestión del desempeño</a>
+          </li>
+          <li>
+            <h3>Las pruebas recorren la app completa</h3>
+            <p>Cypress abre la aplicación, llena formularios y navega como lo haría una persona.</p>
+            <a href="portfolio-details.html?id=23">EcoTrack</a>
+          </li>
+          <li>
+            <h3>Rápido y privado desde el inicio</h3>
+            <p>Este sitio no usa cookies ni pide nada a terceros, y se puede recorrer solo con el teclado.</p>
+            <a href="privacidad.html">Aviso de privacidad</a>
+          </li>
+        </ul>
+      </div>
+      <a href="#services" class="place-next">Siguiente: <strong>Servicios</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
     </section>
 
     <!-- Servicios -->
-    <section id="services" class="services section light-background">
-      <div class="container section-title" data-reveal>
-        <span class="eyebrow">Servicios</span>
-        <h2>En qué puedo ayudarte</h2>
-        <p>Del primer prototipo a un producto que el equipo usa todos los días. Cada servicio, con el trabajo que lo respalda.</p>
-      </div>
-
-      <div class="container">
-        <div class="row gy-4" data-reveal-group>
-          <div class="col-xl-3 col-md-6">
-            <div class="service-item">
-              <div class="icon"><i class="bi bi-window-stack" aria-hidden="true"></i></div>
-              <h3><a href="#contact" class="stretched-link">Plataformas internas y full stack</a></h3>
-              <p>Aplicaciones web a la medida para procesos internos: del frontend al backend, con React, Angular y Node.js.</p>
-              <div class="service-proof">
-                <span>Lo he hecho en:</span>
-                <a href="portfolio-details.html?id=18">Compras y contratación</a><a href="portfolio-details.html?id=19">Gestión humana</a><a href="portfolio-details.html?id=8">Campus Virtual</a>
-              </div>
-              <span class="service-cta">Hablemos <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </div>
-          </div>
-          <div class="col-xl-3 col-md-6">
-            <div class="service-item">
-              <div class="icon"><i class="bi bi-phone" aria-hidden="true"></i></div>
-              <h3><a href="#contact" class="stretched-link">Apps móviles offline-first</a></h3>
-              <p>Aplicaciones en React Native que siguen funcionando sin conexión, sincronizan con tu ERP e imprimen desde el celular.</p>
-              <div class="service-proof">
-                <span>Lo he hecho en:</span>
-                <a href="portfolio-details.html?id=20">OPOX</a><a href="portfolio-details.html?id=21">4ventas</a><a href="portfolio-details.html?id=12">Foodboleros</a>
-              </div>
-              <span class="service-cta">Hablemos <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </div>
-          </div>
-          <div class="col-xl-3 col-md-6">
-            <div class="service-item">
-              <div class="icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
-              <h3><a href="#contact" class="stretched-link">Integración y automatización</a></h3>
-              <p>Conexión con ERP y flujos automáticos con n8n para quitar trabajo manual y mantener los datos consistentes.</p>
-              <div class="service-proof">
-                <span>Lo he hecho en:</span>
-                <a href="#resume">Beads y Ebenezer</a><a href="#resume">Kaniluu</a><a href="#offline">Sincronización con ERP</a>
-              </div>
-              <span class="service-cta">Hablemos <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </div>
-          </div>
-          <div class="col-xl-3 col-md-6">
-            <div class="service-item">
-              <div class="icon"><i class="bi bi-kanban" aria-hidden="true"></i></div>
-              <h3><a href="#contact" class="stretched-link">Liderazgo técnico</a></h3>
-              <p>Planeación, estimaciones y seguimiento ágil con SCRUM; coordinación de equipos de desarrollo.</p>
-              <div class="service-proof">
-                <span>Lo he hecho en:</span>
-                <a href="portfolio-details.html?id=9">Fusoft</a><a href="portfolio-details.html?id=16">Relacionamiento CCB</a><a href="portfolio-details.html?id=17">Virtualización</a>
-              </div>
-              <span class="service-cta">Hablemos <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </div>
-          </div>
+    <section id="services" class="place services" data-place="Servicios">
+      <div class="wrap">
+        <div class="head-split">
+          <h2 data-reveal>En qué puedo ayudarte</h2>
+          <div class="stage head-stage" aria-hidden="true"></div>
         </div>
+
+        <ul class="service-list" data-reveal-group>
+          <li>
+            <h3>Plataformas internas</h3>
+            <p>Aplicaciones web a la medida para ordenar un proceso: solicitudes, aprobaciones, seguimientos e informes.</p>
+            <p class="proof"><a href="portfolio-details.html?id=22">Ventanilla Digital</a> <a href="portfolio-details.html?id=18">Compras</a></p>
+          </li>
+          <li>
+            <h3>Apps que funcionan sin internet</h3>
+            <p>Apps en React Native que guardan en el teléfono, sincronizan con tu ERP e imprimen desde el celular.</p>
+            <p class="proof"><a href="portfolio-details.html?id=21">4Ventas</a> <a href="#offline">Demostración</a></p>
+          </li>
+          <li>
+            <h3>Integración y automatización</h3>
+            <p>Conexión entre sistemas y flujos con n8n para quitar trabajo manual y mantener los datos iguales en todas partes.</p>
+            <p class="proof"><a href="#resume">Beads y Ebenezer</a> <a href="#resume">Kaniluu</a></p>
+          </li>
+          <li>
+            <h3>Liderazgo técnico</h3>
+            <p>Planeación, estimaciones y seguimiento con SCRUM para equipos de desarrollo.</p>
+            <p class="proof"><a href="portfolio-details.html?id=9">Fusoft</a> <a href="portfolio-details.html?id=16">Relacionamiento CCB</a></p>
+          </li>
+        </ul>
+        <p data-reveal><a href="#contact" class="btn btn-main">Contarme tu proyecto</a></p>
       </div>
+      <a href="#testimonials" class="place-next">Siguiente: <strong>Referencias</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
     </section>
 
-    <!-- Testimonios -->
-    <section id="testimonials" class="testimonials section dark-background">
-      <img src="assets/img/testimonials-bg.webp" class="testimonials-bg" width="1280" height="960" loading="lazy" decoding="async" alt="">
-
-      <div class="container">
-        <div class="section-title" data-reveal>
-          <span class="eyebrow">Referencias</span>
-          <h2>Lo que dicen quienes han trabajado conmigo</h2>
-        </div>
+    <!-- Referencias -->
+    <section id="testimonials" class="place testimonials" data-place="Referencias">
+      <div class="wrap">
+        <h2 data-reveal>Lo que dicen de mi trabajo</h2>
 
         <div data-reveal>
-          <div class="t-track" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Testimonios">
-
+          <div class="t-track" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Referencias">
             <figure class="t-slide">
-              <span class="t-photo t-mono" aria-hidden="true">CG</span>
-              <h3>Cesar Guerrero</h3>
-              <p class="t-role">Director de Fusoft</p>
               <blockquote>Cristian ha demostrado un excelente dominio en el desarrollo de software y una gran capacidad para resolver problemas complejos. Su trabajo en Fusoft ha sido fundamental para mejorar nuestros sistemas y procesos.</blockquote>
+              <figcaption><strong>Cesar Guerrero</strong><span>Director de Fusoft</span></figcaption>
             </figure>
-
             <figure class="t-slide">
-              <span class="t-photo t-mono" aria-hidden="true">SG</span>
-              <h3>Santiago García</h3>
-              <p class="t-role">Ingeniero de software</p>
               <blockquote>Su capacidad para liderar proyectos y su conocimiento técnico son excepcionales. Cristian siempre busca las mejores soluciones y se mantiene actualizado con las últimas tecnologías.</blockquote>
+              <figcaption><strong>Santiago García</strong><span>Ingeniero de software</span></figcaption>
             </figure>
-
             <figure class="t-slide">
-              <span class="t-photo t-mono" aria-hidden="true">DM</span>
-              <h3>Douglas Mayorga</h3>
-              <p class="t-role">CEO y fundador de Minority Chamber</p>
               <blockquote>Su trabajo en la Minority Chamber ha sido fundamental para nuestra transformación digital. Cristian ha implementado soluciones innovadoras que han mejorado significativamente nuestra eficiencia operativa.</blockquote>
+              <figcaption><strong>Douglas Mayorga</strong><span>CEO y fundador de Minority Chamber</span></figcaption>
             </figure>
-
             <figure class="t-slide">
-              <span class="t-photo t-mono" aria-hidden="true">ND</span>
-              <h3>Nicolas Duran</h3>
-              <p class="t-role">Ingeniero multicloud</p>
               <blockquote>Su experiencia en arquitectura multicloud y su capacidad para diseñar soluciones escalables son impresionantes. Cristian ha sido un gran colaborador en proyectos de integración cloud.</blockquote>
+              <figcaption><strong>Nicolas Duran</strong><span>Ingeniero multicloud</span></figcaption>
             </figure>
-
             <figure class="t-slide">
-              <span class="t-photo t-mono" aria-hidden="true">LS</span>
-              <h3>Luis Sanchez</h3>
-              <p class="t-role">Ingeniero de software</p>
               <blockquote>Su enfoque en la calidad del código y las mejores prácticas de desarrollo ha sido fundamental para el éxito de nuestros proyectos. Cristian es un profesional excepcional y un gran mentor.</blockquote>
+              <figcaption><strong>Luis Sanchez</strong><span>Ingeniero de software</span></figcaption>
             </figure>
-
           </div>
 
           <div class="t-controls">
-            <button type="button" class="t-btn t-prev" aria-label="Testimonio anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-            <div class="t-dots"></div>
-            <button type="button" class="t-btn t-next" aria-label="Testimonio siguiente"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="round-btn t-prev" aria-label="Referencia anterior"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <button type="button" class="round-btn t-next" aria-label="Referencia siguiente"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <span class="t-count" aria-live="polite"></span>
           </div>
         </div>
       </div>
+      <a href="#blog" class="place-next">Siguiente: <strong>Blog</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
     </section>
 
     <!-- Blog -->
-    <section id="blog" class="blog section">
-      <div class="container section-title" data-reveal>
-        <span class="eyebrow">Blog</span>
-        <h2>Experiencias y aprendizajes</h2>
-        <p>Eventos, liderazgo técnico e infraestructura: lo que he vivido y lo que aprendí en el camino.</p>
-      </div>
+    <section id="blog" class="place blog" data-place="Blog">
+      <div class="wrap">
+        <div class="head-split">
+          <h2 data-reveal>Experiencias y aprendizajes</h2>
+          <div class="stage head-stage" aria-hidden="true"></div>
+        </div>
 
-      <div class="container">
-        <div class="row gy-4" data-reveal-group>
-
-          <div class="col-lg-6">
-            <article class="blog-card">
-              <div class="blog-image">
-                <img src="assets/img/blog-talante.webp" width="960" height="720" loading="lazy" decoding="async" alt="">
-                <span class="blog-date">Marzo 2025</span>
-              </div>
-              <div class="blog-content">
-                <span class="blog-category">Eventos y networking</span>
-                <h3><button type="button" class="blog-open" data-post="talante">Representando la Fábrica de Software en +Talante CCB</button></h3>
-                <p>Una experiencia representando a FUSoft en la feria empresarial más importante de Bogotá, con una conferencia sobre IA aplicada a los negocios.</p>
-                <div class="blog-meta"><i class="bi bi-tag" aria-hidden="true"></i> Liderazgo, IA, networking</div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-6">
-            <article class="blog-card">
-              <div class="blog-image">
-                <img src="assets/img/blog-makers.webp" width="960" height="720" loading="lazy" decoding="async" alt="">
-                <span class="blog-date">2024</span>
-              </div>
-              <div class="blog-content">
-                <span class="blog-category">Desarrollo profesional</span>
-                <h3><button type="button" class="blog-open" data-post="makers">Mi transformación profesional en Makers</button></h3>
-                <p>Cómo el programa Makers se volvió un pilar de mi desarrollo profesional y me conectó con una red de empresarios de alto impacto.</p>
-                <div class="blog-meta"><i class="bi bi-tag" aria-hidden="true"></i> Emprendimiento, networking, crecimiento</div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-6">
-            <article class="blog-card">
-              <div class="blog-image">
-                <img src="assets/img/blog-liderazgo.webp" width="960" height="720" loading="lazy" decoding="async" alt="">
-                <span class="blog-date">2025</span>
-              </div>
-              <div class="blog-content">
-                <span class="blog-category">Liderazgo técnico</span>
-                <h3><button type="button" class="blog-open" data-post="leadership">Lecciones de liderazgo en equipos tecnológicos</button></h3>
-                <p>Reflexiones sobre gestionar equipos multidisciplinarios y proyectos de alto impacto para instituciones como la Cámara de Comercio de Bogotá.</p>
-                <div class="blog-meta"><i class="bi bi-tag" aria-hidden="true"></i> Project management, liderazgo, SCRUM</div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-lg-6">
-            <article class="blog-card">
-              <div class="blog-image">
-                <img src="assets/img/blog-cloud.webp" width="960" height="640" loading="lazy" decoding="async" alt="">
-                <span class="blog-date">2025</span>
-              </div>
-              <div class="blog-content">
-                <span class="blog-category">Cloud y DevOps</span>
-                <h3><button type="button" class="blog-open" data-post="cloud">Transformando la educación con virtualización cloud</button></h3>
-                <p>Cómo se implementó infraestructura cloud en Uniempresarial para las plataformas educativas de la universidad.</p>
-                <div class="blog-meta"><i class="bi bi-tag" aria-hidden="true"></i> AWS, Docker, Kubernetes, educación</div>
-              </div>
-            </article>
-          </div>
-
+        <div class="blog-grid" data-reveal-group>
+          <article class="post post-main">
+            <img src="assets/img/blog-talante.webp" width="960" height="720" loading="lazy" decoding="async" alt="">
+            <div>
+              <h3><button type="button" class="post-open" data-post="talante">La Fábrica de Software en +Talante CCB</button></h3>
+              <p>Una conferencia sobre inteligencia artificial aplicada a los negocios en la feria empresarial de la Cámara de Comercio.</p>
+              <p class="post-date">Marzo de 2025</p>
+            </div>
+          </article>
+          <article class="post">
+            <img src="assets/img/blog-makers.webp" width="960" height="720" loading="lazy" decoding="async" alt="">
+            <div>
+              <h3><button type="button" class="post-open" data-post="makers">Mi transformación profesional en Makers</button></h3>
+              <p class="post-date">2024</p>
+            </div>
+          </article>
+          <article class="post">
+            <img src="assets/img/blog-liderazgo.webp" width="960" height="720" loading="lazy" decoding="async" alt="">
+            <div>
+              <h3><button type="button" class="post-open" data-post="leadership">Lecciones de liderazgo en equipos tecnológicos</button></h3>
+              <p class="post-date">2025</p>
+            </div>
+          </article>
+          <article class="post">
+            <img src="assets/img/blog-cloud.webp" width="960" height="640" loading="lazy" decoding="async" alt="">
+            <div>
+              <h3><button type="button" class="post-open" data-post="cloud">Transformando la educación con virtualización cloud</button></h3>
+              <p class="post-date">2025</p>
+            </div>
+          </article>
         </div>
       </div>
+      <a href="#contact" class="place-next">Siguiente: <strong>Contacto</strong> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
     </section>
 
     <!-- Contacto -->
-    <section id="contact" class="contact section light-background">
-      <div class="container section-title" data-reveal>
-        <span class="eyebrow">Contacto</span>
-        <h2>Hablemos</h2>
-        <p>Si buscas a alguien que construya plataformas internas, apps móviles o integraciones, escríbeme. Respondo rápido.</p>
-      </div>
-
-      <div class="container">
-        <div class="row gy-4 align-items-start" data-reveal-group>
-
-          <div class="col-lg-5">
-            <ul class="contact-list">
-              <li>
-                <a href="https://wa.me/573006136656?text=Hola%20Cristian%2C%20me%20interesa%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noopener">
-                  <span class="ci ci-wa"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
-                  <span><small>WhatsApp</small><span class="value">+57 300 613 6656</span></span>
-                </a>
-              </li>
-              <li>
-                <a href="mailto:cr59828@gmail.com">
-                  <span class="ci"><i class="bi bi-envelope" aria-hidden="true"></i></span>
-                  <span><small>Correo</small><span class="value">cr59828@gmail.com</span></span>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/cristian-johan-reyes-gutierrez-751bb22b0/" target="_blank" rel="noopener">
-                  <span class="ci"><i class="bi bi-linkedin" aria-hidden="true"></i></span>
-                  <span><small>LinkedIn</small><span class="value">Cristian Reyes</span></span>
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/Cristian1443" target="_blank" rel="noopener">
-                  <span class="ci"><i class="bi bi-github" aria-hidden="true"></i></span>
-                  <span><small>GitHub</small><span class="value">@Cristian1443</span></span>
-                </a>
-              </li>
-              <li>
-                <div class="contact-static">
-                  <span class="ci"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
-                  <span><small>Ubicación</small><span class="value">Bogotá, Colombia · remoto o presencial</span></span>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="col-lg-7">
-            <form class="contact-form" id="contact-form" novalidate>
-              <h3>Escríbeme un mensaje</h3>
-              <p class="form-note">Al enviar se abre tu aplicación de correo con el mensaje listo para mandar.</p>
-
-              <div class="row">
-                <div class="col-md-6 field">
-                  <label for="f-name">Nombre</label>
-                  <input type="text" id="f-name" name="name" autocomplete="name" required>
-                </div>
-                <div class="col-md-6 field">
-                  <label for="f-email">Correo</label>
-                  <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
-                </div>
-              </div>
-              <div class="field">
-                <label for="f-subject">Asunto</label>
-                <input type="text" id="f-subject" name="subject" placeholder="Propuesta de proyecto, consultoría, oportunidad laboral…" required>
-              </div>
-              <div class="field">
-                <label for="f-message">Mensaje</label>
-                <textarea id="f-message" name="message" required></textarea>
-              </div>
-              <button type="submit" class="btn-primary-solid">Preparar correo <i class="bi bi-send" aria-hidden="true"></i></button>
-              <p class="form-status" id="form-status" role="status"></p>
-            </form>
-          </div>
-
+    <section id="contact" class="place contact" data-place="Contacto">
+      <div class="wrap contact-grid">
+        <div class="contact-head">
+          <h2 data-reveal>Hablemos</h2>
+          <p class="lead" data-reveal>Si buscas a alguien que construya plataformas internas, apps móviles o integraciones, escríbeme.</p>
+          <div class="stage contact-stage" aria-hidden="true"></div>
+          <ul class="channels" data-reveal>
+            <li><a href="https://wa.me/573006136656?text=Hola%20Cristian%2C%20me%20interesa%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> +57 300 613 6656</a></li>
+            <li><a href="mailto:cr59828@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> cr59828@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/cristian-johan-reyes-gutierrez-751bb22b0/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+            <li><a href="https://github.com/Cristian1443" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a></li>
+          </ul>
         </div>
+
+        <form class="contact-form" id="contact-form" data-reveal="right">
+          <h3>Escríbeme un mensaje</h3>
+          <div class="field-pair">
+            <div class="field">
+              <label for="f-name">Nombre</label>
+              <input type="text" id="f-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Correo</label>
+              <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-subject">Asunto</label>
+            <input type="text" id="f-subject" name="subject" required>
+          </div>
+          <div class="field">
+            <label for="f-message">Mensaje</label>
+            <textarea id="f-message" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-light">Preparar correo</button>
+          <p class="form-note" id="form-status" role="status">Se abrirá tu aplicación de correo con el mensaje listo para enviar.</p>
+        </form>
       </div>
     </section>
 
   </main>
 
-  <footer id="footer" class="footer dark-background">
-    <div class="container">
-      <h3>Cristian Reyes</h3>
-      <p class="footer-tagline">Plataformas internas, apps móviles e integraciones que el equipo usa de verdad.</p>
-      <nav class="footer-links" aria-label="Pie de página">
-        <a href="#hero">Inicio</a>
-        <a href="#about">Sobre mí</a>
-        <a href="#portfolio">Proyectos</a>
-        <a href="#contact">Contacto</a>
-        <a href="privacidad.html">Privacidad</a>
-      </nav>
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/cristian-johan-reyes-gutierrez-751bb22b0/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/Cristian1443" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
-        <a href="https://www.instagram.com/cristian_cadc3143/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-        <a href="https://www.facebook.com/profile.php?id=61561933057327" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-      </div>
-      <div class="copyright">
-        <span>© 2026 Cristian Reyes. Todos los derechos reservados.</span>
-      </div>
-      <div class="credits">
-        Diseño y desarrollo: Cristian Reyes · Plantilla base: <a href="https://bootstrapmade.com/" target="_blank" rel="noopener">BootstrapMade</a>
+  <footer id="footer" class="footer">
+    <div class="wrap">
+      <p class="footer-name" aria-hidden="true">Cristian Reyes</p>
+      <div class="footer-row">
+        <nav class="footer-links" aria-label="Pie de página">
+          <a href="#about">Sobre mí</a>
+          <a href="#portfolio">Proyectos</a>
+          <a href="#contact">Contacto</a>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="https://www.instagram.com/cristian_cadc3143/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61561933057327" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://linktr.ee/Cristian_Reyes" target="_blank" rel="noopener">Linktree</a>
+        </nav>
+        <p>© 2026 Cristian Reyes. Diseño y desarrollo propios, a partir de una plantilla de <a href="https://bootstrapmade.com/" target="_blank" rel="noopener">BootstrapMade</a>.</p>
       </div>
     </div>
   </footer>
-
-  <a href="#" id="scroll-top" class="scroll-top" aria-label="Volver arriba"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
   <dialog id="blog-dialog" class="blog-dialog" aria-labelledby="blog-dialog-title">
     <div class="blog-dialog-inner">
       <div class="blog-dialog-header">
         <h2 id="blog-dialog-title"></h2>
         <p class="blog-dialog-meta" id="blog-dialog-meta"></p>
-        <button type="button" class="blog-dialog-close" aria-label="Cerrar artículo"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <button type="button" class="round-btn blog-dialog-close" aria-label="Cerrar artículo"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </div>
       <div class="blog-dialog-body" id="blog-dialog-body"></div>
     </div>
   </dialog>
 
-  <script src="assets/js/site.js?v=20261021"></script>
-  <script src="assets/js/portfolio-data.js?v=20261021"></script>
+  <script src="assets/js/site.js?v=20261222"></script>
+  <script src="assets/js/portfolio-data.js?v=20261222"></script>
   <script src="assets/js/blog-data.js?v=20261021"></script>
-  <script src="assets/js/home.js?v=20261021"></script>
-  <script type="module" src="assets/js/scene3d.js?v=20261025"></script>
+  <script src="assets/js/home.js?v=20261222"></script>
+  <script src="assets/js/journey.js?v=20261222"></script>
+  <script type="module" src="assets/js/scene3d.js?v=20261222"></script>
 
 </body>
 
