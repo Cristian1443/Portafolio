@@ -54,12 +54,32 @@
     const tabs = Array.prototype.slice.call(tabList.children);
     const panels = Array.prototype.slice.call(panelBox.children);
 
-    function select(i, focus) {
+    /* Hasta 991 px los paneles son una fila que se desliza con el dedo y las pestañas la siguen */
+    const swipe = window.matchMedia("(max-width: 991.98px)");
+    let shown = 0;
+    let aimed = -1; // panel al que va un desplazamiento pedido desde una pestaña
+
+    function mark(i) {
+      shown = i;
       tabs.forEach(function (t, k) {
         t.setAttribute("aria-selected", String(k === i));
         t.tabIndex = k === i ? 0 : -1;
-        panels[k].hidden = k !== i;
+        panels[k].hidden = k !== i && !swipe.matches;
       });
+      if (swipe.matches) {
+        const t = tabs[i];
+        tabList.scrollTo({ left: t.offsetLeft - (tabList.clientWidth - t.offsetWidth) / 2, behavior: reduceMotion.matches ? "instant" : "smooth" });
+      }
+    }
+
+    function select(i, focus) {
+      mark(i);
+      if (swipe.matches && focus !== undefined) {
+        aimed = i;
+        panelBox.scrollTo({ left: panels[i].offsetLeft - panels[0].offsetLeft, behavior: reduceMotion.matches ? "instant" : "smooth" });
+        if (focus) tabs[i].focus({ preventScroll: true });
+        return;
+      }
       if (focus) {
         tabs[i].focus({ preventScroll: true });
         tabs[i].scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -76,6 +96,16 @@
 
     function orient() { tabList.setAttribute("aria-orientation", vertical.matches ? "vertical" : "horizontal"); }
     vertical.addEventListener("change", orient);
+    swipe.addEventListener("change", function () { panelBox.scrollLeft = 0; mark(0); });
+    panelBox.addEventListener("pointerdown", function () { aimed = -1; });
+    panelBox.addEventListener("scroll", function () {
+      if (!swipe.matches) return;
+      const max = panelBox.scrollWidth - panelBox.clientWidth;
+      const step = panels[1].offsetLeft - panels[0].offsetLeft;
+      const i = panelBox.scrollLeft > max - 8 ? panels.length - 1 : Math.min(Math.round(panelBox.scrollLeft / step), panels.length - 1);
+      if (aimed >= 0) { if (i === aimed) aimed = -1; return; }
+      if (i !== shown) mark(i);
+    }, { passive: true });
     orient();
 
     tabList.addEventListener("click", function (e) {
@@ -362,22 +392,28 @@
   });
 
   /* ---------- Contacto: el formulario abre el correo con el mensaje listo ----------
-     El sitio es estático (no hay servidor que reciba formularios), así que se arma
-     un mailto: en lugar de un envío que fallaría en silencio. */
+     El sitio es estático (no hay servidor que reciba formularios): se abre WhatsApp o el
+     correo con el texto escrito, en lugar de un envío que fallaría en silencio. */
   const form = document.getElementById("contact-form");
 
   if (form) {
     const status = document.getElementById("form-status");
     const TO = "cr59828@gmail.com";
+    const PHONE = "573006136656";
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       const data = new FormData(form);
-      if (!form.reportValidity()) return;
-      const subject = (data.get("subject") || "").toString().trim() || "Contacto desde el portafolio";
-      const text = data.get("message") + "\n\n" + data.get("name") + " · " + data.get("email");
-      window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
-      status.textContent = "Se abrió tu aplicación de correo con el mensaje listo. Si no pasó nada, escríbeme a " + TO + " o por WhatsApp.";
+      const name = data.get("name").toString().trim();
+      const message = data.get("message").toString().trim();
+      if (e.submitter && e.submitter.value === "mail") {
+        window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent("Mensaje de " + name + " desde el portafolio") +
+          "&body=" + encodeURIComponent(message + "\n\n" + name);
+        status.textContent = "Se abrió tu correo con el mensaje listo. Si no pasó nada, escríbeme a " + TO + ".";
+      } else {
+        window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Hola Cristian, soy " + name + ". " + message), "_blank", "noopener");
+        status.textContent = "Se abrió WhatsApp con el mensaje listo. Si no pasó nada, escríbeme al +57 300 613 6656.";
+      }
     });
   }
 })();

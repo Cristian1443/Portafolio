@@ -5,14 +5,17 @@
  * el scroll es el normal del navegador; al llegar al borde, el siguiente giro viaja al
  * lugar vecino. El teclado, los enlaces y la barra de desplazamiento usan el mismo viaje.
  *
- * En táctil, en pantallas pequeñas o con movimiento reducido no se intercepta nada: la
- * página se recorre como cualquier otra.
+ * En celular y tablet el dedo desplaza la página como siempre; el mismo viaje ocurre solo
+ * al tocar un enlace, el mapa o el botón «siguiente». Con movimiento reducido no hay viajes.
  *
  * Publica window.journey, que la escena 3D (scene3d.js) lee en cada cuadro:
  *   a, b    índices del lugar de origen y el de destino
  *   f       avance entre los dos, de 0 a 1 (ya suavizado)
  *   ya      scroll con el que se congeló el lugar de origen
  *   energy  0 en reposo, 1 en la mitad del viaje
+ *   flying  hay un viaje en curso (también en celular)
+ *
+ * Al cambiar de lugar emite "place-change" con { index }, que usa la barra del celular.
  */
 (function () {
   "use strict";
@@ -25,10 +28,12 @@
     "(min-width: 992px) and (min-height: 600px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
   );
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const touch = window.matchMedia("(max-width: 991.98px) and (prefers-reduced-motion: no-preference)");
   const last = places.length - 1;
+  const main = document.getElementById("main");
 
   const J = window.journey = {
-    places: places, enabled: false, a: 0, b: 0, f: 0, ya: 0, energy: 0, dir: 1,
+    places: places, enabled: false, a: 0, b: 0, f: 0, ya: 0, energy: 0, dir: 1, flying: false,
     startOf: startOf, travel: travel
   };
 
@@ -93,16 +98,22 @@
     });
   }
 
+  function announce(i) {
+    window.dispatchEvent(new CustomEvent("place-change", { detail: { index: i } }));
+  }
+
   function setCurrent(i) {
     if (current === i && mapLinks[i].hasAttribute("aria-current")) return;
     current = i;
     mark(mapLinks, places[i].id);
     mark(navLinks, places[i].id);
+    if (!J.enabled) J.a = J.b = i;
+    announce(i);
   }
 
   // Sin recorrido, el lugar actual lo decide lo que cruza el centro de la pantalla
   const spy = new IntersectionObserver(function (entries) {
-    if (J.enabled) return;
+    if (J.enabled || flight) return;
     entries.forEach(function (e) { if (e.isIntersecting) setCurrent(places.indexOf(e.target)); });
   }, { rootMargin: "-45% 0px -50% 0px" });
   places.forEach(function (el) { spy.observe(el); });
@@ -123,7 +134,7 @@
 
   function travel(to, options) {
     const o = options || {};
-    if (!J.enabled || to < 0 || to > last) return;
+    if (!(J.enabled || touch.matches) || to < 0 || to > last) return;
     if (flight) return;
 
     if (to === current && J.f === 0) {
@@ -136,13 +147,17 @@
     const f0 = J.f > 0 && to === J.b ? J.f : 0;
     const dir = to > from || (to === from && J.f > 0.5) ? 1 : -1;
     const hops = Math.abs(to - from);
-    const leaving = places[from];
+    // En celular los lugares van pegados: se mueve la página entera, y nunca más ancha
+    // que la pantalla, porque el navegador alejaría la vista
+    const leaving = J.enabled ? places[from] : main;
     const entering = places[to];
 
     flight = {
       from: from, to: to, dir: dir, f0: f0, jumped: false, entered: false, focus: o.focus,
-      start: performance.now(), duration: 1050 + Math.min(Math.max(hops - 1, 0), 4) * 130
+      leaving: leaving, el: J.enabled ? entering : main,
+      start: performance.now(), duration: (J.enabled ? 1050 : 900) + Math.min(Math.max(hops - 1, 0), 4) * 130
     };
+    J.flying = true;
     J.dir = dir;
     J.a = from;
     J.b = to;
@@ -151,10 +166,11 @@
     root.classList.add("is-travelling");
     mark(mapLinks, entering.id);
     mark(navLinks, entering.id);
+    announce(to);
 
     aim(leaving);
     flight.out = leaving.animate(
-      [{ opacity: 1, transform: "none" }, { opacity: 0, transform: dir > 0 ? "scale(1.14)" : "scale(0.9)" }],
+      [{ opacity: 1, transform: "none" }, { opacity: 0, transform: J.enabled && dir > 0 ? "scale(1.14)" : "scale(0.94)" }],
       { duration: 300, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }
     );
     sign.textContent = entering.dataset.place;
@@ -180,20 +196,20 @@
     // El salto de scroll ocurre cuando ya no se ve el contenido del lugar que dejamos
     if (!flight.jumped && now - flight.start >= 310) {
       flight.jumped = true;
-      const el = places[flight.to];
+      const el = flight.el;
       el.style.opacity = "0";
       jumpTo(bounds[flight.to].start);
       flight.out.cancel();
-      places[flight.from].style.transformOrigin = "";
+      flight.leaving.style.transformOrigin = "";
     }
 
     if (flight.jumped && !flight.entered && k >= 0.58) {
       flight.entered = true;
-      const el = places[flight.to];
+      const el = flight.el;
       aim(el);
       el.style.opacity = "";
       el.animate(
-        [{ opacity: 0, transform: flight.dir > 0 ? "scale(0.9)" : "scale(1.1)" }, { opacity: 1, transform: "none" }],
+        [{ opacity: 0, transform: !J.enabled ? "scale(0.96)" : flight.dir > 0 ? "scale(0.9)" : "scale(1.1)" }, { opacity: 1, transform: "none" }],
         { duration: 520, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }
       ).onfinish = function () { el.style.transformOrigin = ""; };
     }
@@ -205,6 +221,7 @@
 
     const done = flight;
     flight = null;
+    J.flying = false;
     J.a = J.b = done.to;
     J.f = 0;
     J.energy = 0;
@@ -214,6 +231,7 @@
     lastDelta = Infinity;
     root.classList.remove("is-travelling");
     setCurrent(done.to);
+    readScroll(); // por si el navegador movió la página durante el viaje
     if (done.focus) focusPlace(done.to);
     else if (done.element) done.element.scrollIntoView({ block: "nearest" });
   }
@@ -348,7 +366,7 @@
 
   document.addEventListener("click", function (e) {
     const a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || !J.enabled || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!a || !(J.enabled || touch.matches) || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const i = indexOfHash(a.getAttribute("href"));
     if (i < 0) return;
     e.preventDefault();
@@ -420,6 +438,7 @@
       const inside = J.enabled && J.f === 0;
       const offset = window.scrollY - bounds[current].start;
       measure();
+      if (!J.enabled) return;
       if (inside) {
         const y = Math.min(bounds[current].start + Math.max(offset, 0), bounds[current].end);
         if (Math.abs(y - window.scrollY) > 1) jumpTo(y);

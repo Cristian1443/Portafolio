@@ -50,10 +50,10 @@
   </script>
 
   <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="assets/css/fonts.css?v=20261222" rel="stylesheet">
+  <link href="assets/css/fonts.css?v=20261228" rel="stylesheet">
   <link href="assets/vendor/devicon/devicon.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=20261222" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261228" rel="stylesheet">
 </head>
 
 <body class="index-page">
@@ -75,8 +75,6 @@
         <li><a href="#contact" class="nav-cta">Contactar</a></li>
       </ul>
     </nav>
-
-    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="navlist" aria-label="Abrir menú"><i class="bi bi-list" aria-hidden="true"></i></button>
   </header>
 
   <main id="main">
@@ -611,26 +609,19 @@
 
         <form class="contact-form" id="contact-form" data-reveal="right">
           <h3>Escríbeme un mensaje</h3>
-          <div class="field-pair">
-            <div class="field">
-              <label for="f-name">Nombre</label>
-              <input type="text" id="f-name" name="name" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="f-email">Correo</label>
-              <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
-            </div>
-          </div>
           <div class="field">
-            <label for="f-subject">Asunto</label>
-            <input type="text" id="f-subject" name="subject" required>
+            <label for="f-name">Nombre</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
           </div>
           <div class="field">
             <label for="f-message">Mensaje</label>
             <textarea id="f-message" name="message" rows="4" required></textarea>
           </div>
-          <button type="submit" class="btn btn-light">Preparar correo</button>
-          <p class="form-note" id="form-status" role="status">Se abrirá tu aplicación de correo con el mensaje listo para enviar.</p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-light" value="whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> Enviar por WhatsApp</button>
+            <button type="submit" class="btn btn-dark" value="mail"><i class="bi bi-envelope" aria-hidden="true"></i> Enviar por correo</button>
+          </div>
+          <p class="form-note" id="form-status" role="status">Se abre la aplicación con el mensaje escrito; tú decides si lo envías.</p>
         </form>
       </div>
     </section>
@@ -666,12 +657,12 @@
     </div>
   </dialog>
 
-  <script src="assets/js/site.js?v=20261222"></script>
-  <script src="assets/js/portfolio-data.js?v=20261222"></script>
+  <script src="assets/js/site.js?v=20261228"></script>
+  <script src="assets/js/portfolio-data.js?v=20261228"></script>
   <script src="assets/js/blog-data.js?v=20261021"></script>
-  <script src="assets/js/home.js?v=20261222"></script>
-  <script src="assets/js/journey.js?v=20261222"></script>
-  <script type="module" src="assets/js/scene3d.js?v=20261222"></script>
+  <script src="assets/js/home.js?v=20261228"></script>
+  <script src="assets/js/journey.js?v=20261228"></script>
+  <script type="module" src="assets/js/scene3d.js?v=20261228"></script>
 
 </body>
 

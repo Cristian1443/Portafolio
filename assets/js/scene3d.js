@@ -584,12 +584,13 @@ import * as THREE from "../vendor/three/three.module.min.js";
     let ia = J.a;
     let ib = J.b;
     let f = J.f;
-    if (!J.enabled) { ia = ib = mostVisible(y); f = 0; }
+    const on = J.enabled || J.flying; // en celular el mundo despierta solo durante un viaje
+    if (!on) { ia = ib = mostVisible(y); f = 0; }
 
     const a = stations[ia];
     const b = stations[ib];
     const flying = f > 0 && ia !== ib;
-    const energy = J.enabled ? J.energy : 0;
+    const energy = on ? J.energy : 0;
 
     mouse.x = lerp(mouse.x, mouse.tx, 0.06);
     mouse.y = lerp(mouse.y, mouse.ty, 0.06);
@@ -615,7 +616,7 @@ import * as THREE from "../vendor/three/three.module.min.js";
     // en reposo las luces bajan, para no competir con el texto; sin recorrido se apagan
     cityLights.forEach((m) => {
       m.color.setScalar(lerp(0.32, 1, energy));
-      m.visible = J.enabled;
+      m.visible = on;
     });
 
     const stretch = 1.1 + energy * 13;
@@ -633,7 +634,7 @@ import * as THREE from "../vendor/three/three.module.min.js";
     renderer.render(city, camera);
 
     /* capa 2: los objetos */
-    const sa = shiftOf(a, J.enabled ? (flying ? J.ya : y) : y);
+    const sa = shiftOf(a, flying ? J.ya : y);
     const sb = flying ? shiftOf(b, J.startOf(ib)) : sa;
     camera.fov = FOV;
     camera.position.set(px, arc * 2.6, pz);
